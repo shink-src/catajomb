@@ -1,0 +1,47 @@
+# Maven / Java build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Runtime logs, config, and save files
+*.log
+*_log.txt
+Catajomb.ini
+CatacombGL.ini
+*.sav
+*.C3D
+
+# IDE / Editor files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Original DOS game data files (never commit copyrighted assets)
+*.ABS
+*.abs
+*.ARM
+*.arm
+*.APC
+*.apc
+*.EGA
+*.ega
+*.AUD
+*.aud
+*.SHP
+*.shp
+*.SHR
+*.shr
+*.CA*
+*.ca*

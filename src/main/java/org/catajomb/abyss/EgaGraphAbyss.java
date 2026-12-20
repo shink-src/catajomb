@@ -1,0 +1,1373 @@
+package org.catajomb.abyss;
+
+import org.catajomb.engine.EgaGraph;
+import org.catajomb.engine.Huffman;
+
+/**
+ * Static EGA graphics dictionary and offset tables for Catacomb Abyss v1.12, v1.13, and v1.24.
+ */
+public final class EgaGraphAbyss {
+    public static final int FINALEPIC = 4;
+    public static final int STATUSPIC = 5;
+    public static final int SCROLLTOPPIC = 6;
+    public static final int SCROLLBOTTOMPIC = 7;
+    public static final int SCROLL1PIC = 8;
+    public static final int SCROLL2PIC = 9;
+    public static final int SCROLL3PIC = 10;
+    public static final int SCROLL4PIC = 11;
+    public static final int SCROLL5PIC = 12;
+    public static final int SCROLL6PIC = 13;
+    public static final int SCROLL7PIC = 14;
+    public static final int SCROLL8PIC = 15;
+    public static final int FACE5PIC = 16;
+    public static final int FIRSTLATCHPIC = 17;
+    public static final int FACE1PIC = 18;
+    public static final int FACE2PIC = 19;
+    public static final int FACE3PIC = 20;
+    public static final int FACE4PIC = 21;
+    public static final int RADAR_TOPPIC = 22;
+    public static final int RADAR_BOTTOMPIC = 23;
+    public static final int RADAR_RGEMPIC = 24;
+    public static final int RADAR_GGEMPIC = 25;
+    public static final int RADAR_BGEMPIC = 26;
+    public static final int RADAR_YGEMPIC = 27;
+    public static final int RADAR_PGEMPIC = 28;
+    public static final int FIRSTSCALEPIC = 29;
+    public static final int SKELETON_1PIC = 30;
+    public static final int SKELETON_2PIC = 31;
+    public static final int SKELETON_3PIC = 32;
+    public static final int SKELETON_4PIC = 33;
+    public static final int SKELETON_ATTACK_1PIC = 34;
+    public static final int SKELETON_ATTACK_2PIC = 35;
+    public static final int SKELETON_ATTACK_3PIC = 36;
+    public static final int SKELETON_OUCHPIC = 37;
+    public static final int SKELETON_DEATH_1PIC = 38;
+    public static final int SKELETON_DEATH_2PIC = 39;
+    public static final int SPOOK1PIC = 40;
+    public static final int SPOOK2PIC = 41;
+    public static final int SPOOK3PIC = 42;
+    public static final int SPOOK4PIC = 43;
+    public static final int SPOOK_ATTACKPIC = 44;
+    public static final int SPOOKHITPIC = 45;
+    public static final int SPOOK_INOUTPIC = 46;
+    public static final int TOMB1PIC = 47;
+    public static final int TOMB2PIC = 48;
+    public static final int TOMB3PIC = 49;
+    public static final int WET_BUBBLE1PIC = 50;
+    public static final int WET_BUBBLE2PIC = 51;
+    public static final int WET_EYESPIC = 52;
+    public static final int WET_RISE1PIC = 53;
+    public static final int WET_RISE2PIC = 54;
+    public static final int WET_WALK1PIC = 55;
+    public static final int WET_WALK2PIC = 56;
+    public static final int WET_WALK3PIC = 57;
+    public static final int WET_WALK4PIC = 58;
+    public static final int WET_ATTACK1PIC = 59;
+    public static final int WET_ATTACK2PIC = 60;
+    public static final int WET_ATTACK3PIC = 61;
+    public static final int WET_OUCHPIC = 62;
+    public static final int WET_DIE1PIC = 63;
+    public static final int WET_DIE2PIC = 64;
+    public static final int WET_DIE3PIC = 65;
+    public static final int OBJ_WARP1PIC = 66;
+    public static final int OBJ_WARP2PIC = 67;
+    public static final int OBJ_WARP3PIC = 68;
+    public static final int OBJ_WARP4PIC = 69;
+    public static final int EYE_WALK1PIC = 70;
+    public static final int EYE_WALK2PIC = 71;
+    public static final int EYE_WALK3PIC = 72;
+    public static final int EYE_OUCH1PIC = 73;
+    public static final int EYE_OUCH2PIC = 74;
+    public static final int EYE_DEATH1PIC = 75;
+    public static final int EYE_DEATH2PIC = 76;
+    public static final int EYE_DEATH3PIC = 77;
+    public static final int EYE_SHOT1PIC = 78;
+    public static final int EYE_SHOT2PIC = 79;
+    public static final int ZOMB_APPEAR1PIC = 80;
+    public static final int ZOMB_APPEAR2PIC = 81;
+    public static final int ZOMB_APPEAR3PIC = 82;
+    public static final int ZOMB_APPEAR4PIC = 83;
+    public static final int ZOMB_WALK1PIC = 84;
+    public static final int ZOMB_WALK2PIC = 85;
+    public static final int ZOMB_WALK3PIC = 86;
+    public static final int ZOMB_OUCHPIC = 87;
+    public static final int ZOMB_ATTACKPIC = 88;
+    public static final int ZOMB_DIE1PIC = 89;
+    public static final int ZOMB_DIE2PIC = 90;
+    public static final int ZOMB_DIE3PIC = 91;
+    public static final int ORC1PIC = 92;
+    public static final int ORC2PIC = 93;
+    public static final int ORC3PIC = 94;
+    public static final int ORC4PIC = 95;
+    public static final int ORCATTACK1PIC = 96;
+    public static final int ORCATTACK2PIC = 97;
+    public static final int ORCOUCHPIC = 98;
+    public static final int ORCDIE1PIC = 99;
+    public static final int ORCDIE2PIC = 100;
+    public static final int ORCDIE3PIC = 101;
+    public static final int TROLL1PIC = 102;
+    public static final int TROLL2PIC = 103;
+    public static final int TROLL3PIC = 104;
+    public static final int TROLL4PIC = 105;
+    public static final int TROLLOUCHPIC = 106;
+    public static final int TROLLATTACK1PIC = 107;
+    public static final int TROLLATTACK2PIC = 108;
+    public static final int TROLLATTACK3PIC = 109;
+    public static final int TROLLDIE1PIC = 110;
+    public static final int TROLLDIE2PIC = 111;
+    public static final int TROLLDIE3PIC = 112;
+    public static final int BOLTOBJPIC = 113;
+    public static final int BOLT2OBJPIC = 114;
+    public static final int BOLT3OBJPIC = 115;
+    public static final int NUKEOBJPIC = 116;
+    public static final int NUKE2OBJPIC = 117;
+    public static final int NUKE3OBJPIC = 118;
+    public static final int PITOBJPIC = 119;
+    public static final int TIMEOBJ1PIC = 120;
+    public static final int TIMEOBJ2PIC = 121;
+    public static final int O_WATER_CHEST1PIC = 122;
+    public static final int O_WATER_CHEST2PIC = 123;
+    public static final int POTIONOBJPIC = 124;
+    public static final int RKEYOBJPIC = 125;
+    public static final int YKEYOBJPIC = 126;
+    public static final int GKEYOBJPIC = 127;
+    public static final int BKEYOBJPIC = 128;
+    public static final int RGEM1PIC = 129;
+    public static final int RGEM2PIC = 130;
+    public static final int GGEM1PIC = 131;
+    public static final int GGEM2PIC = 132;
+    public static final int BGEM1PIC = 133;
+    public static final int BGEM2PIC = 134;
+    public static final int YGEM1PIC = 135;
+    public static final int YGEM2PIC = 136;
+    public static final int PGEM1PIC = 137;
+    public static final int PGEM2PIC = 138;
+    public static final int SCROLLOBJPIC = 139;
+    public static final int CHESTOBJPIC = 140;
+    public static final int RKEY2PIC = 141;
+    public static final int PSHOT1PIC = 142;
+    public static final int PSHOT2PIC = 143;
+    public static final int PSHOT_EXP1PIC = 144;
+    public static final int PSHOT_EXP2PIC = 145;
+    public static final int PSHOT_EXP3PIC = 146;
+    public static final int DEMON1PIC = 147;
+    public static final int DEMON2PIC = 148;
+    public static final int DEMON3PIC = 149;
+    public static final int DEMON4PIC = 150;
+    public static final int DEMONATTACK1PIC = 151;
+    public static final int DEMONATTACK2PIC = 152;
+    public static final int DEMONATTACK3PIC = 153;
+    public static final int DEMONOUCHPIC = 154;
+    public static final int DEMONDIE1PIC = 155;
+    public static final int DEMONDIE2PIC = 156;
+    public static final int DEMONDIE3PIC = 157;
+    public static final int RED_DEMON1PIC = 158;
+    public static final int RED_DEMON2PIC = 159;
+    public static final int RED_DEMON3PIC = 160;
+    public static final int RED_DEMON4PIC = 161;
+    public static final int RED_DEMONATTACK1PIC = 162;
+    public static final int RED_DEMONATTACK2PIC = 163;
+    public static final int RED_DEMONATTACK3PIC = 164;
+    public static final int RED_DEMONOUCHPIC = 165;
+    public static final int RED_DEMONDIE1PIC = 166;
+    public static final int RED_DEMONDIE2PIC = 167;
+    public static final int RED_DEMONDIE3PIC = 168;
+    public static final int MAGE1PIC = 169;
+    public static final int MAGE2PIC = 170;
+    public static final int MAGEOUCHPIC = 171;
+    public static final int MAGEATTACKPIC = 172;
+    public static final int MAGEDIE1PIC = 173;
+    public static final int MAGEDIE2PIC = 174;
+    public static final int BAT1PIC = 175;
+    public static final int BAT2PIC = 176;
+    public static final int BAT3PIC = 177;
+    public static final int BAT4PIC = 178;
+    public static final int BATDIE1PIC = 179;
+    public static final int BATDIE2PIC = 180;
+    public static final int GREL1PIC = 181;
+    public static final int GREL2PIC = 182;
+    public static final int GRELATTACKPIC = 183;
+    public static final int GRELHITPIC = 184;
+    public static final int GRELDIE1PIC = 185;
+    public static final int GRELDIE2PIC = 186;
+    public static final int GRELDIE3PIC = 187;
+    public static final int GRELDIE4PIC = 188;
+    public static final int GRELDIE5PIC = 189;
+    public static final int GRELDIE6PIC = 190;
+    public static final int SKULL_SHOTPIC = 191;
+    public static final int FIRSTWALLPIC = 192;
+    public static final int EXPWALL1PIC = 193;
+    public static final int EXPWALL2PIC = 194;
+    public static final int EXPWALL3PIC = 195;
+    public static final int W_WATER_EXP1PIC = 196;
+    public static final int W_WATER_EXP2PIC = 197;
+    public static final int W_WATER_EXP3PIC = 198;
+    public static final int W_NEMPICEWPIC = 199;
+    public static final int W_PENTAEWPIC = 200;
+    public static final int W_PENTANSPIC = 201;
+    public static final int W_ALTER_LFPIC = 202;
+    public static final int W_ALTER_RTPIC = 203;
+    public static final int W_SUB1EWPIC = 204;
+    public static final int W_SUB1NSPIC = 205;
+    public static final int W_SUB2EWPIC = 206;
+    public static final int W_SUB2NSPIC = 207;
+    public static final int W_SUB3EWPIC = 208;
+    public static final int W_SUB3NSPIC = 209;
+    public static final int WALL8LPIC = 210;
+    public static final int WALL8DPIC = 211;
+    public static final int WALL9LPIC = 212;
+    public static final int WALL9DPIC = 213;
+    public static final int WALL10LPIC = 214;
+    public static final int WALL10DPIC = 215;
+    public static final int WALL11LPIC = 216;
+    public static final int WALL11DPIC = 217;
+    public static final int WALL12LPIC = 218;
+    public static final int WALL12DPIC = 219;
+    public static final int WALL13LPIC = 220;
+    public static final int WALL13DPIC = 221;
+    public static final int WALL14LPIC = 222;
+    public static final int WALL14DPIC = 223;
+    public static final int WALL15LPIC = 224;
+    public static final int WALL15DPIC = 225;
+    public static final int WALL16LPIC = 226;
+    public static final int WALL16DPIC = 227;
+    public static final int WALL18LPIC = 228;
+    public static final int WALL18DPIC = 229;
+    public static final int WALL17LPIC = 230;
+    public static final int WALL17DPIC = 231;
+    public static final int WALL19LPIC = 232;
+    public static final int WALL19DPIC = 233;
+    public static final int WALL20LPIC = 234;
+    public static final int WALL20DPIC = 235;
+    public static final int WALL21LPIC = 236;
+    public static final int WALL21DPIC = 237;
+    public static final int WALL22LPIC = 238;
+    public static final int WALL22DPIC = 239;
+    public static final int WALL23LPIC = 240;
+    public static final int WALL23DPIC = 241;
+    public static final int WALL24LPIC = 242;
+    public static final int WALL24DPIC = 243;
+    public static final int WALL25LPIC = 244;
+    public static final int WALL25DPIC = 245;
+    public static final int WALL26LPIC = 246;
+    public static final int WALL26DPIC = 247;
+    public static final int WALL27LPIC = 248;
+    public static final int WALL27DPIC = 249;
+    public static final int WALL28LPIC = 250;
+    public static final int WALL28DPIC = 251;
+    public static final int WALL29LPIC = 252;
+    public static final int WALL29DPIC = 253;
+    public static final int WALL30LPIC = 254;
+    public static final int WALL30DPIC = 255;
+    public static final int WALL31LPIC = 256;
+    public static final int WALL31DPIC = 257;
+    public static final int W_WATER1EWPIC = 258;
+    public static final int W_WATER1NSPIC = 259;
+    public static final int W_WATER2EWPIC = 260;
+    public static final int W_WATER2NSPIC = 261;
+    public static final int W_FINALEXITPIC = 262;
+    public static final int W_DRAIN1EWPIC = 263;
+    public static final int W_DRAIN1NSPIC = 264;
+    public static final int W_DRAIN2EWPIC = 265;
+    public static final int W_DRAIN2NSPIC = 266;
+    public static final int W_WARP1EWPIC = 267;
+    public static final int W_WARP2EWPIC = 268;
+    public static final int W_WARP1NSPIC = 269;
+    public static final int W_WARP2NSPIC = 270;
+    public static final int W_WINDOWEWPIC = 271;
+    public static final int W_WINDOWNSPIC = 272;
+    public static final int W_WOOD_DOOREWPIC = 273;
+    public static final int W_WOOD_DOORNSPIC = 274;
+    public static final int W_WOODEN_DOORPIC = 275;
+    public static final int W_METAL_DOORPIC = 276;
+    public static final int W_GLOW_DOORPIC = 277;
+    public static final int W_TORCH1PIC = 278;
+    public static final int W_TORCH2PIC = 279;
+    public static final int W_LSUB_STONEPIC = 280;
+    public static final int W_DSUB_STONEPIC = 281;
+    public static final int W_BLOODY_LSUB_STONEPIC = 282;
+    public static final int W_BLOODY_DSUB_STONEPIC = 283;
+    public static final int W_BREATH_LWALL1PIC = 284;
+    public static final int W_BREATH_DWALL1PIC = 285;
+    public static final int W_BREATH_LWALL2PIC = 286;
+    public static final int W_BREATH_DWALL2PIC = 287;
+    public static final int W_WOOD_DOORWAYPIC = 288;
+    public static final int W_WOOD_DOORWAY_GLOWPIC = 289;
+    public static final int W_WATER_GATEEW1PIC = 290;
+    public static final int W_WATER_GATEEW2PIC = 291;
+    public static final int W_WATER_GATENS1PIC = 292;
+    public static final int W_WATER_GATENS2PIC = 293;
+    public static final int W_PRE_CHEATSPIC = 294;
+    public static final int W_CHEAT_GODPIC = 295;
+    public static final int W_CHEAT_WARPPIC = 296;
+    public static final int W_CHEAT_ITEMSPIC = 297;
+    public static final int W_CHEAT_FREEZEPIC = 298;
+    public static final int W_POST_CHEATPIC = 299;
+    public static final int W_SURFACE_PLAQPIC = 300;
+    public static final int W_BREATH_LWALL3PIC = 301;
+    public static final int W_BREATH_DWALL3PIC = 302;
+    public static final int W_BREATH_LWALL4PIC = 303;
+    public static final int W_BREATH_DWALL4PIC = 304;
+    public static final int MAGE_STATUEPIC = 305;
+    public static final int ZOMBIE_STATUEPIC = 306;
+    public static final int EYE_STATUEPIC = 307;
+    public static final int NEM_STATUEPIC = 308;
+    public static final int SKELETON_STATUEPIC = 309;
+    public static final int SPOOK_STATUEPIC = 310;
+    public static final int ORCH_STATUEPIC = 311;
+    public static final int LASTWALLPIC = 312;
+    public static final int HAND1PICM = 313;
+    public static final int NORTHICONSPR = 314;
+    public static final int FIRSTTILESIZE8 = 315;
+    public static final int FIRSTTILESIZE8MASKED = 316;
+    public static final int FIRSTTILESIZE16 = 317;
+    public static final int LASTTILESIZE16 = 531;
+    public static final int FIRSTTILESIZE16MASKED = 534;
+    public static final int LASTTILESIZE16MASKED = 604;
+    public static final int LEVEL1TEXT = 605;
+    public static final int LEVEL2TEXT = 606;
+    public static final int LEVEL3TEXT = 607;
+    public static final int LEVEL4TEXT = 608;
+    public static final int LEVEL5TEXT = 609;
+    public static final int LEVEL6TEXT = 610;
+    public static final int LEVEL7TEXT = 611;
+    public static final int LEVEL8TEXT = 612;
+    public static final int LEVEL9TEXT = 613;
+    public static final int LEVEL10TEXT = 614;
+    public static final int LEVEL11TEXT = 615;
+    public static final int LEVEL12TEXT = 616;
+    public static final int LEVEL13TEXT = 617;
+    public static final int LEVEL14TEXT = 618;
+    public static final int LEVEL15TEXT = 619;
+    public static final int LEVEL16TEXT = 620;
+    public static final int LEVEL17TEXT = 621;
+    public static final int LEVEL18TEXT = 622;
+    public static final int LEVEL19TEXT = 623;
+    public static final int LEVEL20TEXT = 624;
+    public static final int PIRACY = 625;
+    public static final int ENUMEND = 626;
+
+    public static final Huffman.HuffmanNode[] EGA_DICTIONARY_ABYSS_V112 = createDictV112();
+    public static final Huffman.HuffmanNode[] EGA_DICTIONARY_ABYSS_V113 = createDictV113();
+    public static final Huffman.HuffmanNode[] EGA_DICTIONARY_ABYSS_V124 = createDictV124();
+
+    public static final int[] EGA_GRAPH_OFFSETS_ABYSS_V112 = createOffsetsV112();
+    public static final int[] EGA_GRAPH_OFFSETS_ABYSS_V113 = createOffsetsV113();
+    public static final int[] EGA_GRAPH_OFFSETS_ABYSS_V124 = createOffsetsV124();
+
+    public static final EgaGraph.EgaGraphStaticData EGA_GRAPH_ABYSS_V112 = new EgaGraph.EgaGraphStaticData(
+            "EGAGRAPH.ABS",
+            EGA_GRAPH_OFFSETS_ABYSS_V112,
+            EGA_DICTIONARY_ABYSS_V112,
+            FINALEPIC,
+            FIRSTSCALEPIC - 1,
+            FIRSTWALLPIC - 1,
+            HAND1PICM - 1,
+            NORTHICONSPR - 1,
+            FIRSTTILESIZE8 - 1,
+            FIRSTTILESIZE8MASKED - 1,
+            FIRSTTILESIZE16 - 1,
+            LASTTILESIZE16 - 1,
+            FIRSTTILESIZE16MASKED - 1,
+            LASTTILESIZE16MASKED - 1,
+            LEVEL1TEXT - 1,
+            LEVEL20TEXT - 1,
+            HAND1PICM - 1);
+
+    public static final EgaGraph.EgaGraphStaticData EGA_GRAPH_ABYSS_V113 = new EgaGraph.EgaGraphStaticData(
+            "EGAGRAPH.ABS",
+            EGA_GRAPH_OFFSETS_ABYSS_V113,
+            EGA_DICTIONARY_ABYSS_V113,
+            FINALEPIC,
+            FIRSTSCALEPIC,
+            FIRSTWALLPIC,
+            HAND1PICM,
+            NORTHICONSPR,
+            FIRSTTILESIZE8,
+            FIRSTTILESIZE8MASKED,
+            FIRSTTILESIZE16,
+            LASTTILESIZE16,
+            FIRSTTILESIZE16MASKED,
+            LASTTILESIZE16MASKED,
+            LEVEL1TEXT,
+            LEVEL20TEXT,
+            HAND1PICM);
+
+    public static final EgaGraph.EgaGraphStaticData EGA_GRAPH_ABYSS_V124 = new EgaGraph.EgaGraphStaticData(
+            "EGAGRAPH.ABS",
+            EGA_GRAPH_OFFSETS_ABYSS_V124,
+            EGA_DICTIONARY_ABYSS_V124,
+            FINALEPIC,
+            FIRSTSCALEPIC,
+            FIRSTWALLPIC,
+            HAND1PICM,
+            NORTHICONSPR,
+            FIRSTTILESIZE8,
+            FIRSTTILESIZE8MASKED,
+            FIRSTTILESIZE16,
+            LASTTILESIZE16,
+            FIRSTTILESIZE16MASKED,
+            LASTTILESIZE16MASKED,
+            LEVEL1TEXT,
+            LEVEL20TEXT,
+            HAND1PICM);
+
+    private static Huffman.HuffmanNode[] createDictV112() {
+        return new Huffman.HuffmanNode[] {
+                new Huffman.HuffmanNode(45, 209),
+                new Huffman.HuffmanNode(169, 162),
+                new Huffman.HuffmanNode(172, 150),
+                new Huffman.HuffmanNode(89, 75),
+                new Huffman.HuffmanNode(53, 141),
+                new Huffman.HuffmanNode(154, 229),
+                new Huffman.HuffmanNode(178, 77),
+                new Huffman.HuffmanNode(139, 164),
+                new Huffman.HuffmanNode(202, 173),
+                new Huffman.HuffmanNode(74, 210),
+                new Huffman.HuffmanNode(163, 212),
+                new Huffman.HuffmanNode(90, 86),
+                new Huffman.HuffmanNode(78, 122),
+                new Huffman.HuffmanNode(149, 177),
+                new Huffman.HuffmanNode(166, 146),
+                new Huffman.HuffmanNode(157, 133),
+                new Huffman.HuffmanNode(185, 73),
+                new Huffman.HuffmanNode(91, 106),
+                new Huffman.HuffmanNode(69, 165),
+                new Huffman.HuffmanNode(82, 148),
+                new Huffman.HuffmanNode(145, 201),
+                new Huffman.HuffmanNode(203, 138),
+                new Huffman.HuffmanNode(256, 180),
+                new Huffman.HuffmanNode(83, 161),
+                new Huffman.HuffmanNode(41, 94),
+                new Huffman.HuffmanNode(147, 218),
+                new Huffman.HuffmanNode(81, 50),
+                new Huffman.HuffmanNode(257, 43),
+                new Huffman.HuffmanNode(211, 37),
+                new Huffman.HuffmanNode(137, 58),
+                new Huffman.HuffmanNode(107, 258),
+                new Huffman.HuffmanNode(151, 179),
+                new Huffman.HuffmanNode(186, 92),
+                new Huffman.HuffmanNode(93, 44),
+                new Huffman.HuffmanNode(52, 174),
+                new Huffman.HuffmanNode(197, 158),
+                new Huffman.HuffmanNode(155, 70),
+                new Huffman.HuffmanNode(234, 181),
+                new Huffman.HuffmanNode(259, 153),
+                new Huffman.HuffmanNode(213, 182),
+                new Huffman.HuffmanNode(233, 205),
+                new Huffman.HuffmanNode(54, 260),
+                new Huffman.HuffmanNode(171, 168),
+                new Huffman.HuffmanNode(217, 76),
+                new Huffman.HuffmanNode(167, 261),
+                new Huffman.HuffmanNode(262, 189),
+                new Huffman.HuffmanNode(263, 46),
+                new Huffman.HuffmanNode(264, 98),
+                new Huffman.HuffmanNode(184, 57),
+                new Huffman.HuffmanNode(100, 265),
+                new Huffman.HuffmanNode(21, 266),
+                new Huffman.HuffmanNode(59, 267),
+                new Huffman.HuffmanNode(61, 121),
+                new Huffman.HuffmanNode(268, 269),
+                new Huffman.HuffmanNode(142, 156),
+                new Huffman.HuffmanNode(270, 226),
+                new Huffman.HuffmanNode(118, 271),
+                new Huffman.HuffmanNode(272, 220),
+                new Huffman.HuffmanNode(273, 274),
+                new Huffman.HuffmanNode(194, 215),
+                new Huffman.HuffmanNode(275, 113),
+                new Huffman.HuffmanNode(276, 277),
+                new Huffman.HuffmanNode(196, 117),
+                new Huffman.HuffmanNode(278, 84),
+                new Huffman.HuffmanNode(109, 279),
+                new Huffman.HuffmanNode(280, 87),
+                new Huffman.HuffmanNode(281, 228),
+                new Huffman.HuffmanNode(190, 282),
+                new Huffman.HuffmanNode(235, 123),
+                new Huffman.HuffmanNode(42, 230),
+                new Huffman.HuffmanNode(38, 188),
+                new Huffman.HuffmanNode(283, 284),
+                new Huffman.HuffmanNode(125, 285),
+                new Huffman.HuffmanNode(286, 236),
+                new Huffman.HuffmanNode(287, 288),
+                new Huffman.HuffmanNode(51, 132),
+                new Huffman.HuffmanNode(55, 183),
+                new Huffman.HuffmanNode(289, 130),
+                new Huffman.HuffmanNode(290, 36),
+                new Huffman.HuffmanNode(140, 291),
+                new Huffman.HuffmanNode(206, 222),
+                new Huffman.HuffmanNode(71, 18),
+                new Huffman.HuffmanNode(35, 49),
+                new Huffman.HuffmanNode(292, 79),
+                new Huffman.HuffmanNode(29, 244),
+                new Huffman.HuffmanNode(245, 40),
+                new Huffman.HuffmanNode(25, 72),
+                new Huffman.HuffmanNode(66, 175),
+                new Huffman.HuffmanNode(208, 22),
+                new Huffman.HuffmanNode(104, 293),
+                new Huffman.HuffmanNode(198, 67),
+                new Huffman.HuffmanNode(294, 39),
+                new Huffman.HuffmanNode(295, 102),
+                new Huffman.HuffmanNode(200, 296),
+                new Huffman.HuffmanNode(19, 237),
+                new Huffman.HuffmanNode(219, 297),
+                new Huffman.HuffmanNode(27, 246),
+                new Huffman.HuffmanNode(298, 214),
+                new Huffman.HuffmanNode(299, 300),
+                new Huffman.HuffmanNode(204, 33),
+                new Huffman.HuffmanNode(301, 103),
+                new Huffman.HuffmanNode(302, 134),
+                new Huffman.HuffmanNode(65, 303),
+                new Huffman.HuffmanNode(216, 23),
+                new Huffman.HuffmanNode(304, 34),
+                new Huffman.HuffmanNode(305, 232),
+                new Huffman.HuffmanNode(306, 307),
+                new Huffman.HuffmanNode(308, 176),
+                new Huffman.HuffmanNode(309, 47),
+                new Huffman.HuffmanNode(310, 26),
+                new Huffman.HuffmanNode(311, 11),
+                new Huffman.HuffmanNode(312, 187),
+                new Huffman.HuffmanNode(108, 313),
+                new Huffman.HuffmanNode(20, 119),
+                new Huffman.HuffmanNode(314, 136),
+                new Huffman.HuffmanNode(315, 242),
+                new Huffman.HuffmanNode(316, 144),
+                new Huffman.HuffmanNode(317, 68),
+                new Huffman.HuffmanNode(250, 318),
+                new Huffman.HuffmanNode(319, 114),
+                new Huffman.HuffmanNode(95, 88),
+                new Huffman.HuffmanNode(320, 221),
+                new Huffman.HuffmanNode(321, 99),
+                new Huffman.HuffmanNode(322, 323),
+                new Huffman.HuffmanNode(324, 325),
+                new Huffman.HuffmanNode(326, 327),
+                new Huffman.HuffmanNode(115, 80),
+                new Huffman.HuffmanNode(328, 60),
+                new Huffman.HuffmanNode(329, 97),
+                new Huffman.HuffmanNode(330, 331),
+                new Huffman.HuffmanNode(120, 124),
+                new Huffman.HuffmanNode(332, 333),
+                new Huffman.HuffmanNode(110, 105),
+                new Huffman.HuffmanNode(116, 334),
+                new Huffman.HuffmanNode(335, 336),
+                new Huffman.HuffmanNode(30, 337),
+                new Huffman.HuffmanNode(195, 17),
+                new Huffman.HuffmanNode(338, 62),
+                new Huffman.HuffmanNode(9, 339),
+                new Huffman.HuffmanNode(126, 340),
+                new Huffman.HuffmanNode(227, 341),
+                new Huffman.HuffmanNode(342, 343),
+                new Huffman.HuffmanNode(170, 344),
+                new Huffman.HuffmanNode(345, 152),
+                new Huffman.HuffmanNode(346, 238),
+                new Huffman.HuffmanNode(160, 347),
+                new Huffman.HuffmanNode(101, 348),
+                new Huffman.HuffmanNode(349, 350),
+                new Huffman.HuffmanNode(351, 131),
+                new Huffman.HuffmanNode(352, 353),
+                new Huffman.HuffmanNode(129, 354),
+                new Huffman.HuffmanNode(225, 355),
+                new Huffman.HuffmanNode(193, 356),
+                new Huffman.HuffmanNode(199, 357),
+                new Huffman.HuffmanNode(358, 56),
+                new Huffman.HuffmanNode(359, 360),
+                new Huffman.HuffmanNode(361, 28),
+                new Huffman.HuffmanNode(362, 363),
+                new Huffman.HuffmanNode(364, 365),
+                new Huffman.HuffmanNode(241, 366),
+                new Huffman.HuffmanNode(367, 368),
+                new Huffman.HuffmanNode(369, 85),
+                new Huffman.HuffmanNode(370, 371),
+                new Huffman.HuffmanNode(372, 373),
+                new Huffman.HuffmanNode(5, 374),
+                new Huffman.HuffmanNode(14, 13),
+                new Huffman.HuffmanNode(375, 111),
+                new Huffman.HuffmanNode(10, 376),
+                new Huffman.HuffmanNode(243, 377),
+                new Huffman.HuffmanNode(378, 112),
+                new Huffman.HuffmanNode(143, 379),
+                new Huffman.HuffmanNode(207, 380),
+                new Huffman.HuffmanNode(381, 382),
+                new Huffman.HuffmanNode(383, 384),
+                new Huffman.HuffmanNode(12, 385),
+                new Huffman.HuffmanNode(386, 387),
+                new Huffman.HuffmanNode(231, 388),
+                new Huffman.HuffmanNode(389, 390),
+                new Huffman.HuffmanNode(391, 159),
+                new Huffman.HuffmanNode(392, 393),
+                new Huffman.HuffmanNode(394, 395),
+                new Huffman.HuffmanNode(396, 397),
+                new Huffman.HuffmanNode(398, 24),
+                new Huffman.HuffmanNode(48, 399),
+                new Huffman.HuffmanNode(400, 6),
+                new Huffman.HuffmanNode(401, 402),
+                new Huffman.HuffmanNode(247, 403),
+                new Huffman.HuffmanNode(404, 405),
+                new Huffman.HuffmanNode(96, 406),
+                new Huffman.HuffmanNode(407, 408),
+                new Huffman.HuffmanNode(409, 239),
+                new Huffman.HuffmanNode(410, 223),
+                new Huffman.HuffmanNode(251, 411),
+                new Huffman.HuffmanNode(191, 412),
+                new Huffman.HuffmanNode(413, 414),
+                new Huffman.HuffmanNode(415, 249),
+                new Huffman.HuffmanNode(416, 417),
+                new Huffman.HuffmanNode(418, 253),
+                new Huffman.HuffmanNode(419, 420),
+                new Huffman.HuffmanNode(421, 422),
+                new Huffman.HuffmanNode(423, 424),
+                new Huffman.HuffmanNode(425, 16),
+                new Huffman.HuffmanNode(4, 135),
+                new Huffman.HuffmanNode(8, 426),
+                new Huffman.HuffmanNode(427, 428),
+                new Huffman.HuffmanNode(429, 430),
+                new Huffman.HuffmanNode(431, 432),
+                new Huffman.HuffmanNode(433, 434),
+                new Huffman.HuffmanNode(435, 436),
+                new Huffman.HuffmanNode(437, 438),
+                new Huffman.HuffmanNode(439, 440),
+                new Huffman.HuffmanNode(2, 64),
+                new Huffman.HuffmanNode(441, 442),
+                new Huffman.HuffmanNode(32, 443),
+                new Huffman.HuffmanNode(444, 445),
+                new Huffman.HuffmanNode(446, 447),
+                new Huffman.HuffmanNode(448, 449),
+                new Huffman.HuffmanNode(450, 240),
+                new Huffman.HuffmanNode(451, 248),
+                new Huffman.HuffmanNode(452, 453),
+                new Huffman.HuffmanNode(454, 455),
+                new Huffman.HuffmanNode(252, 456),
+                new Huffman.HuffmanNode(7, 15),
+                new Huffman.HuffmanNode(224, 457),
+                new Huffman.HuffmanNode(458, 459),
+                new Huffman.HuffmanNode(3, 63),
+                new Huffman.HuffmanNode(31, 460),
+                new Huffman.HuffmanNode(461, 127),
+                new Huffman.HuffmanNode(462, 463),
+                new Huffman.HuffmanNode(192, 464),
+                new Huffman.HuffmanNode(254, 465),
+                new Huffman.HuffmanNode(466, 467),
+                new Huffman.HuffmanNode(468, 469),
+                new Huffman.HuffmanNode(470, 471),
+                new Huffman.HuffmanNode(472, 128),
+                new Huffman.HuffmanNode(473, 1),
+                new Huffman.HuffmanNode(474, 475),
+                new Huffman.HuffmanNode(476, 477),
+                new Huffman.HuffmanNode(478, 479),
+                new Huffman.HuffmanNode(480, 481),
+                new Huffman.HuffmanNode(482, 483),
+                new Huffman.HuffmanNode(484, 485),
+                new Huffman.HuffmanNode(486, 487),
+                new Huffman.HuffmanNode(488, 489),
+                new Huffman.HuffmanNode(490, 491),
+                new Huffman.HuffmanNode(492, 493),
+                new Huffman.HuffmanNode(494, 495),
+                new Huffman.HuffmanNode(496, 497),
+                new Huffman.HuffmanNode(498, 499),
+                new Huffman.HuffmanNode(500, 501),
+                new Huffman.HuffmanNode(502, 503),
+                new Huffman.HuffmanNode(504, 505),
+                new Huffman.HuffmanNode(506, 255),
+                new Huffman.HuffmanNode(507, 0),
+                new Huffman.HuffmanNode(508, 509),
+                new Huffman.HuffmanNode(0, 0)
+        };
+    }
+
+    private static Huffman.HuffmanNode[] createDictV113() {
+        return new Huffman.HuffmanNode[] {
+                new Huffman.HuffmanNode(45, 209),
+                new Huffman.HuffmanNode(169, 150),
+                new Huffman.HuffmanNode(172, 162),
+                new Huffman.HuffmanNode(89, 141),
+                new Huffman.HuffmanNode(53, 154),
+                new Huffman.HuffmanNode(178, 139),
+                new Huffman.HuffmanNode(164, 229),
+                new Huffman.HuffmanNode(77, 173),
+                new Huffman.HuffmanNode(210, 202),
+                new Huffman.HuffmanNode(90, 163),
+                new Huffman.HuffmanNode(166, 149),
+                new Huffman.HuffmanNode(86, 146),
+                new Huffman.HuffmanNode(177, 212),
+                new Huffman.HuffmanNode(157, 91),
+                new Huffman.HuffmanNode(133, 185),
+                new Huffman.HuffmanNode(165, 203),
+                new Huffman.HuffmanNode(73, 106),
+                new Huffman.HuffmanNode(148, 180),
+                new Huffman.HuffmanNode(75, 82),
+                new Huffman.HuffmanNode(145, 201),
+                new Huffman.HuffmanNode(94, 161),
+                new Huffman.HuffmanNode(41, 138),
+                new Huffman.HuffmanNode(218, 69),
+                new Huffman.HuffmanNode(37, 256),
+                new Huffman.HuffmanNode(147, 83),
+                new Huffman.HuffmanNode(43, 137),
+                new Huffman.HuffmanNode(92, 211),
+                new Huffman.HuffmanNode(179, 58),
+                new Huffman.HuffmanNode(81, 151),
+                new Huffman.HuffmanNode(257, 107),
+                new Huffman.HuffmanNode(52, 44),
+                new Huffman.HuffmanNode(155, 197),
+                new Huffman.HuffmanNode(258, 158),
+                new Huffman.HuffmanNode(74, 186),
+                new Huffman.HuffmanNode(93, 50),
+                new Huffman.HuffmanNode(70, 174),
+                new Huffman.HuffmanNode(181, 78),
+                new Huffman.HuffmanNode(233, 182),
+                new Huffman.HuffmanNode(205, 259),
+                new Huffman.HuffmanNode(54, 217),
+                new Huffman.HuffmanNode(167, 260),
+                new Huffman.HuffmanNode(261, 234),
+                new Huffman.HuffmanNode(189, 168),
+                new Huffman.HuffmanNode(46, 262),
+                new Huffman.HuffmanNode(213, 184),
+                new Huffman.HuffmanNode(263, 98),
+                new Huffman.HuffmanNode(153, 264),
+                new Huffman.HuffmanNode(100, 171),
+                new Huffman.HuffmanNode(57, 265),
+                new Huffman.HuffmanNode(76, 59),
+                new Huffman.HuffmanNode(61, 266),
+                new Huffman.HuffmanNode(156, 142),
+                new Huffman.HuffmanNode(267, 121),
+                new Huffman.HuffmanNode(118, 21),
+                new Huffman.HuffmanNode(268, 226),
+                new Huffman.HuffmanNode(269, 270),
+                new Huffman.HuffmanNode(271, 194),
+                new Huffman.HuffmanNode(272, 196),
+                new Huffman.HuffmanNode(273, 215),
+                new Huffman.HuffmanNode(274, 109),
+                new Huffman.HuffmanNode(275, 276),
+                new Huffman.HuffmanNode(277, 278),
+                new Huffman.HuffmanNode(228, 117),
+                new Huffman.HuffmanNode(84, 279),
+                new Huffman.HuffmanNode(188, 280),
+                new Huffman.HuffmanNode(190, 235),
+                new Huffman.HuffmanNode(122, 281),
+                new Huffman.HuffmanNode(236, 42),
+                new Huffman.HuffmanNode(282, 230),
+                new Huffman.HuffmanNode(283, 123),
+                new Huffman.HuffmanNode(284, 132),
+                new Huffman.HuffmanNode(55, 87),
+                new Huffman.HuffmanNode(38, 285),
+                new Huffman.HuffmanNode(125, 183),
+                new Huffman.HuffmanNode(51, 140),
+                new Huffman.HuffmanNode(286, 287),
+                new Huffman.HuffmanNode(36, 206),
+                new Huffman.HuffmanNode(288, 130),
+                new Huffman.HuffmanNode(35, 71),
+                new Huffman.HuffmanNode(18, 49),
+                new Huffman.HuffmanNode(29, 222),
+                new Huffman.HuffmanNode(289, 290),
+                new Huffman.HuffmanNode(25, 22),
+                new Huffman.HuffmanNode(66, 291),
+                new Huffman.HuffmanNode(72, 198),
+                new Huffman.HuffmanNode(79, 244),
+                new Huffman.HuffmanNode(292, 67),
+                new Huffman.HuffmanNode(208, 40),
+                new Huffman.HuffmanNode(39, 104),
+                new Huffman.HuffmanNode(102, 293),
+                new Huffman.HuffmanNode(245, 294),
+                new Huffman.HuffmanNode(175, 220),
+                new Huffman.HuffmanNode(237, 200),
+                new Huffman.HuffmanNode(27, 246),
+                new Huffman.HuffmanNode(295, 214),
+                new Huffman.HuffmanNode(19, 296),
+                new Huffman.HuffmanNode(33, 297),
+                new Huffman.HuffmanNode(216, 298),
+                new Huffman.HuffmanNode(134, 23),
+                new Huffman.HuffmanNode(204, 299),
+                new Huffman.HuffmanNode(300, 103),
+                new Huffman.HuffmanNode(301, 34),
+                new Huffman.HuffmanNode(302, 303),
+                new Huffman.HuffmanNode(65, 232),
+                new Huffman.HuffmanNode(304, 176),
+                new Huffman.HuffmanNode(305, 26),
+                new Huffman.HuffmanNode(306, 47),
+                new Huffman.HuffmanNode(307, 219),
+                new Huffman.HuffmanNode(308, 11),
+                new Huffman.HuffmanNode(309, 310),
+                new Huffman.HuffmanNode(187, 311),
+                new Huffman.HuffmanNode(20, 108),
+                new Huffman.HuffmanNode(312, 242),
+                new Huffman.HuffmanNode(119, 136),
+                new Huffman.HuffmanNode(144, 313),
+                new Huffman.HuffmanNode(68, 314),
+                new Huffman.HuffmanNode(88, 315),
+                new Huffman.HuffmanNode(316, 114),
+                new Huffman.HuffmanNode(317, 99),
+                new Huffman.HuffmanNode(318, 250),
+                new Huffman.HuffmanNode(221, 95),
+                new Huffman.HuffmanNode(319, 320),
+                new Huffman.HuffmanNode(321, 322),
+                new Huffman.HuffmanNode(323, 60),
+                new Huffman.HuffmanNode(324, 80),
+                new Huffman.HuffmanNode(325, 115),
+                new Huffman.HuffmanNode(326, 327),
+                new Huffman.HuffmanNode(328, 97),
+                new Huffman.HuffmanNode(124, 329),
+                new Huffman.HuffmanNode(330, 110),
+                new Huffman.HuffmanNode(331, 105),
+                new Huffman.HuffmanNode(332, 195),
+                new Huffman.HuffmanNode(30, 333),
+                new Huffman.HuffmanNode(116, 334),
+                new Huffman.HuffmanNode(9, 17),
+                new Huffman.HuffmanNode(335, 336),
+                new Huffman.HuffmanNode(62, 337),
+                new Huffman.HuffmanNode(227, 338),
+                new Huffman.HuffmanNode(339, 126),
+                new Huffman.HuffmanNode(340, 113),
+                new Huffman.HuffmanNode(152, 341),
+                new Huffman.HuffmanNode(342, 238),
+                new Huffman.HuffmanNode(343, 344),
+                new Huffman.HuffmanNode(160, 345),
+                new Huffman.HuffmanNode(346, 347),
+                new Huffman.HuffmanNode(101, 348),
+                new Huffman.HuffmanNode(131, 349),
+                new Huffman.HuffmanNode(350, 129),
+                new Huffman.HuffmanNode(351, 120),
+                new Huffman.HuffmanNode(225, 199),
+                new Huffman.HuffmanNode(352, 193),
+                new Huffman.HuffmanNode(353, 56),
+                new Huffman.HuffmanNode(354, 355),
+                new Huffman.HuffmanNode(356, 170),
+                new Huffman.HuffmanNode(357, 28),
+                new Huffman.HuffmanNode(358, 359),
+                new Huffman.HuffmanNode(360, 361),
+                new Huffman.HuffmanNode(362, 363),
+                new Huffman.HuffmanNode(241, 364),
+                new Huffman.HuffmanNode(365, 366),
+                new Huffman.HuffmanNode(367, 368),
+                new Huffman.HuffmanNode(369, 370),
+                new Huffman.HuffmanNode(371, 13),
+                new Huffman.HuffmanNode(5, 14),
+                new Huffman.HuffmanNode(372, 10),
+                new Huffman.HuffmanNode(111, 373),
+                new Huffman.HuffmanNode(243, 143),
+                new Huffman.HuffmanNode(374, 375),
+                new Huffman.HuffmanNode(376, 85),
+                new Huffman.HuffmanNode(207, 377),
+                new Huffman.HuffmanNode(378, 379),
+                new Huffman.HuffmanNode(380, 381),
+                new Huffman.HuffmanNode(382, 383),
+                new Huffman.HuffmanNode(384, 112),
+                new Huffman.HuffmanNode(385, 386),
+                new Huffman.HuffmanNode(12, 231),
+                new Huffman.HuffmanNode(387, 388),
+                new Huffman.HuffmanNode(159, 389),
+                new Huffman.HuffmanNode(390, 391),
+                new Huffman.HuffmanNode(392, 393),
+                new Huffman.HuffmanNode(24, 394),
+                new Huffman.HuffmanNode(395, 48),
+                new Huffman.HuffmanNode(396, 397),
+                new Huffman.HuffmanNode(6, 398),
+                new Huffman.HuffmanNode(399, 247),
+                new Huffman.HuffmanNode(400, 401),
+                new Huffman.HuffmanNode(402, 96),
+                new Huffman.HuffmanNode(403, 404),
+                new Huffman.HuffmanNode(405, 406),
+                new Huffman.HuffmanNode(239, 407),
+                new Huffman.HuffmanNode(408, 251),
+                new Huffman.HuffmanNode(409, 191),
+                new Huffman.HuffmanNode(410, 411),
+                new Huffman.HuffmanNode(223, 412),
+                new Huffman.HuffmanNode(413, 414),
+                new Huffman.HuffmanNode(249, 415),
+                new Huffman.HuffmanNode(416, 417),
+                new Huffman.HuffmanNode(253, 418),
+                new Huffman.HuffmanNode(419, 420),
+                new Huffman.HuffmanNode(421, 422),
+                new Huffman.HuffmanNode(135, 16),
+                new Huffman.HuffmanNode(423, 8),
+                new Huffman.HuffmanNode(424, 425),
+                new Huffman.HuffmanNode(426, 4),
+                new Huffman.HuffmanNode(427, 428),
+                new Huffman.HuffmanNode(429, 430),
+                new Huffman.HuffmanNode(431, 432),
+                new Huffman.HuffmanNode(433, 434),
+                new Huffman.HuffmanNode(435, 436),
+                new Huffman.HuffmanNode(437, 438),
+                new Huffman.HuffmanNode(439, 2),
+                new Huffman.HuffmanNode(64, 440),
+                new Huffman.HuffmanNode(441, 442),
+                new Huffman.HuffmanNode(443, 444),
+                new Huffman.HuffmanNode(445, 446),
+                new Huffman.HuffmanNode(447, 448),
+                new Huffman.HuffmanNode(449, 450),
+                new Huffman.HuffmanNode(240, 32),
+                new Huffman.HuffmanNode(451, 248),
+                new Huffman.HuffmanNode(452, 453),
+                new Huffman.HuffmanNode(454, 7),
+                new Huffman.HuffmanNode(252, 15),
+                new Huffman.HuffmanNode(455, 456),
+                new Huffman.HuffmanNode(224, 457),
+                new Huffman.HuffmanNode(3, 63),
+                new Huffman.HuffmanNode(458, 31),
+                new Huffman.HuffmanNode(459, 460),
+                new Huffman.HuffmanNode(127, 461),
+                new Huffman.HuffmanNode(192, 462),
+                new Huffman.HuffmanNode(463, 254),
+                new Huffman.HuffmanNode(464, 465),
+                new Huffman.HuffmanNode(466, 467),
+                new Huffman.HuffmanNode(468, 469),
+                new Huffman.HuffmanNode(470, 471),
+                new Huffman.HuffmanNode(128, 472),
+                new Huffman.HuffmanNode(1, 473),
+                new Huffman.HuffmanNode(474, 475),
+                new Huffman.HuffmanNode(476, 477),
+                new Huffman.HuffmanNode(478, 479),
+                new Huffman.HuffmanNode(480, 481),
+                new Huffman.HuffmanNode(482, 483),
+                new Huffman.HuffmanNode(484, 485),
+                new Huffman.HuffmanNode(486, 487),
+                new Huffman.HuffmanNode(488, 489),
+                new Huffman.HuffmanNode(490, 491),
+                new Huffman.HuffmanNode(492, 493),
+                new Huffman.HuffmanNode(494, 495),
+                new Huffman.HuffmanNode(496, 497),
+                new Huffman.HuffmanNode(498, 499),
+                new Huffman.HuffmanNode(500, 501),
+                new Huffman.HuffmanNode(502, 503),
+                new Huffman.HuffmanNode(504, 505),
+                new Huffman.HuffmanNode(506, 255),
+                new Huffman.HuffmanNode(507, 0),
+                new Huffman.HuffmanNode(508, 509),
+                new Huffman.HuffmanNode(0, 0)
+        };
+    }
+
+    private static Huffman.HuffmanNode[] createDictV124() {
+        return new Huffman.HuffmanNode[] {
+                new Huffman.HuffmanNode(45, 209),
+                new Huffman.HuffmanNode(169, 150),
+                new Huffman.HuffmanNode(172, 162),
+                new Huffman.HuffmanNode(89, 75),
+                new Huffman.HuffmanNode(141, 53),
+                new Huffman.HuffmanNode(154, 178),
+                new Huffman.HuffmanNode(139, 77),
+                new Huffman.HuffmanNode(164, 229),
+                new Huffman.HuffmanNode(173, 210),
+                new Huffman.HuffmanNode(90, 202),
+                new Huffman.HuffmanNode(78, 163),
+                new Huffman.HuffmanNode(166, 86),
+                new Huffman.HuffmanNode(149, 146),
+                new Huffman.HuffmanNode(177, 157),
+                new Huffman.HuffmanNode(91, 212),
+                new Huffman.HuffmanNode(133, 185),
+                new Huffman.HuffmanNode(165, 203),
+                new Huffman.HuffmanNode(73, 148),
+                new Huffman.HuffmanNode(82, 106),
+                new Huffman.HuffmanNode(69, 180),
+                new Huffman.HuffmanNode(145, 201),
+                new Huffman.HuffmanNode(94, 161),
+                new Huffman.HuffmanNode(138, 41),
+                new Huffman.HuffmanNode(218, 83),
+                new Huffman.HuffmanNode(37, 147),
+                new Huffman.HuffmanNode(256, 43),
+                new Huffman.HuffmanNode(137, 92),
+                new Huffman.HuffmanNode(211, 58),
+                new Huffman.HuffmanNode(179, 81),
+                new Huffman.HuffmanNode(151, 257),
+                new Huffman.HuffmanNode(107, 52),
+                new Huffman.HuffmanNode(44, 155),
+                new Huffman.HuffmanNode(197, 258),
+                new Huffman.HuffmanNode(158, 74),
+                new Huffman.HuffmanNode(186, 93),
+                new Huffman.HuffmanNode(70, 50),
+                new Huffman.HuffmanNode(174, 181),
+                new Huffman.HuffmanNode(259, 233),
+                new Huffman.HuffmanNode(205, 182),
+                new Huffman.HuffmanNode(54, 217),
+                new Huffman.HuffmanNode(260, 167),
+                new Huffman.HuffmanNode(261, 234),
+                new Huffman.HuffmanNode(262, 168),
+                new Huffman.HuffmanNode(189, 46),
+                new Huffman.HuffmanNode(263, 213),
+                new Huffman.HuffmanNode(184, 153),
+                new Huffman.HuffmanNode(98, 264),
+                new Huffman.HuffmanNode(100, 171),
+                new Huffman.HuffmanNode(76, 265),
+                new Huffman.HuffmanNode(57, 59),
+                new Huffman.HuffmanNode(266, 121),
+                new Huffman.HuffmanNode(61, 267),
+                new Huffman.HuffmanNode(156, 118),
+                new Huffman.HuffmanNode(142, 268),
+                new Huffman.HuffmanNode(21, 269),
+                new Huffman.HuffmanNode(226, 270),
+                new Huffman.HuffmanNode(271, 272),
+                new Huffman.HuffmanNode(194, 273),
+                new Huffman.HuffmanNode(274, 196),
+                new Huffman.HuffmanNode(215, 275),
+                new Huffman.HuffmanNode(109, 276),
+                new Huffman.HuffmanNode(277, 278),
+                new Huffman.HuffmanNode(117, 113),
+                new Huffman.HuffmanNode(228, 279),
+                new Huffman.HuffmanNode(84, 280),
+                new Huffman.HuffmanNode(123, 188),
+                new Huffman.HuffmanNode(190, 235),
+                new Huffman.HuffmanNode(281, 42),
+                new Huffman.HuffmanNode(282, 236),
+                new Huffman.HuffmanNode(283, 230),
+                new Huffman.HuffmanNode(284, 87),
+                new Huffman.HuffmanNode(132, 55),
+                new Huffman.HuffmanNode(285, 38),
+                new Huffman.HuffmanNode(125, 286),
+                new Huffman.HuffmanNode(183, 140),
+                new Huffman.HuffmanNode(287, 51),
+                new Huffman.HuffmanNode(36, 288),
+                new Huffman.HuffmanNode(206, 130),
+                new Huffman.HuffmanNode(35, 71),
+                new Huffman.HuffmanNode(289, 18),
+                new Huffman.HuffmanNode(29, 222),
+                new Huffman.HuffmanNode(49, 290),
+                new Huffman.HuffmanNode(25, 22),
+                new Huffman.HuffmanNode(66, 291),
+                new Huffman.HuffmanNode(72, 79),
+                new Huffman.HuffmanNode(198, 104),
+                new Huffman.HuffmanNode(244, 292),
+                new Huffman.HuffmanNode(67, 208),
+                new Huffman.HuffmanNode(39, 40),
+                new Huffman.HuffmanNode(293, 102),
+                new Huffman.HuffmanNode(245, 294),
+                new Huffman.HuffmanNode(175, 220),
+                new Huffman.HuffmanNode(237, 200),
+                new Huffman.HuffmanNode(27, 295),
+                new Huffman.HuffmanNode(246, 214),
+                new Huffman.HuffmanNode(19, 296),
+                new Huffman.HuffmanNode(33, 297),
+                new Huffman.HuffmanNode(216, 23),
+                new Huffman.HuffmanNode(298, 134),
+                new Huffman.HuffmanNode(299, 204),
+                new Huffman.HuffmanNode(103, 300),
+                new Huffman.HuffmanNode(301, 302),
+                new Huffman.HuffmanNode(34, 65),
+                new Huffman.HuffmanNode(303, 304),
+                new Huffman.HuffmanNode(232, 305),
+                new Huffman.HuffmanNode(176, 306),
+                new Huffman.HuffmanNode(26, 307),
+                new Huffman.HuffmanNode(47, 308),
+                new Huffman.HuffmanNode(219, 309),
+                new Huffman.HuffmanNode(11, 310),
+                new Huffman.HuffmanNode(108, 311),
+                new Huffman.HuffmanNode(187, 20),
+                new Huffman.HuffmanNode(119, 312),
+                new Huffman.HuffmanNode(242, 136),
+                new Huffman.HuffmanNode(144, 313),
+                new Huffman.HuffmanNode(68, 314),
+                new Huffman.HuffmanNode(315, 88),
+                new Huffman.HuffmanNode(316, 114),
+                new Huffman.HuffmanNode(317, 99),
+                new Huffman.HuffmanNode(318, 250),
+                new Huffman.HuffmanNode(319, 221),
+                new Huffman.HuffmanNode(95, 320),
+                new Huffman.HuffmanNode(321, 322),
+                new Huffman.HuffmanNode(323, 324),
+                new Huffman.HuffmanNode(60, 115),
+                new Huffman.HuffmanNode(325, 80),
+                new Huffman.HuffmanNode(326, 97),
+                new Huffman.HuffmanNode(327, 328),
+                new Huffman.HuffmanNode(110, 124),
+                new Huffman.HuffmanNode(329, 330),
+                new Huffman.HuffmanNode(116, 331),
+                new Huffman.HuffmanNode(105, 332),
+                new Huffman.HuffmanNode(195, 30),
+                new Huffman.HuffmanNode(333, 334),
+                new Huffman.HuffmanNode(9, 335),
+                new Huffman.HuffmanNode(17, 336),
+                new Huffman.HuffmanNode(126, 120),
+                new Huffman.HuffmanNode(62, 337),
+                new Huffman.HuffmanNode(227, 338),
+                new Huffman.HuffmanNode(339, 340),
+                new Huffman.HuffmanNode(341, 152),
+                new Huffman.HuffmanNode(342, 343),
+                new Huffman.HuffmanNode(238, 101),
+                new Huffman.HuffmanNode(344, 345),
+                new Huffman.HuffmanNode(160, 346),
+                new Huffman.HuffmanNode(347, 131),
+                new Huffman.HuffmanNode(348, 349),
+                new Huffman.HuffmanNode(350, 129),
+                new Huffman.HuffmanNode(351, 122),
+                new Huffman.HuffmanNode(225, 199),
+                new Huffman.HuffmanNode(352, 193),
+                new Huffman.HuffmanNode(353, 56),
+                new Huffman.HuffmanNode(354, 355),
+                new Huffman.HuffmanNode(356, 170),
+                new Huffman.HuffmanNode(357, 28),
+                new Huffman.HuffmanNode(358, 359),
+                new Huffman.HuffmanNode(360, 361),
+                new Huffman.HuffmanNode(362, 363),
+                new Huffman.HuffmanNode(364, 241),
+                new Huffman.HuffmanNode(365, 366),
+                new Huffman.HuffmanNode(367, 368),
+                new Huffman.HuffmanNode(369, 370),
+                new Huffman.HuffmanNode(371, 13),
+                new Huffman.HuffmanNode(5, 372),
+                new Huffman.HuffmanNode(111, 14),
+                new Huffman.HuffmanNode(10, 373),
+                new Huffman.HuffmanNode(243, 374),
+                new Huffman.HuffmanNode(143, 375),
+                new Huffman.HuffmanNode(376, 85),
+                new Huffman.HuffmanNode(377, 207),
+                new Huffman.HuffmanNode(378, 379),
+                new Huffman.HuffmanNode(380, 381),
+                new Huffman.HuffmanNode(382, 383),
+                new Huffman.HuffmanNode(384, 385),
+                new Huffman.HuffmanNode(386, 12),
+                new Huffman.HuffmanNode(387, 231),
+                new Huffman.HuffmanNode(388, 159),
+                new Huffman.HuffmanNode(389, 390),
+                new Huffman.HuffmanNode(391, 392),
+                new Huffman.HuffmanNode(393, 394),
+                new Huffman.HuffmanNode(24, 395),
+                new Huffman.HuffmanNode(48, 396),
+                new Huffman.HuffmanNode(397, 6),
+                new Huffman.HuffmanNode(398, 399),
+                new Huffman.HuffmanNode(400, 247),
+                new Huffman.HuffmanNode(112, 401),
+                new Huffman.HuffmanNode(402, 96),
+                new Huffman.HuffmanNode(403, 404),
+                new Huffman.HuffmanNode(405, 406),
+                new Huffman.HuffmanNode(239, 407),
+                new Huffman.HuffmanNode(408, 251),
+                new Huffman.HuffmanNode(409, 191),
+                new Huffman.HuffmanNode(410, 411),
+                new Huffman.HuffmanNode(223, 412),
+                new Huffman.HuffmanNode(413, 414),
+                new Huffman.HuffmanNode(249, 415),
+                new Huffman.HuffmanNode(416, 417),
+                new Huffman.HuffmanNode(253, 418),
+                new Huffman.HuffmanNode(419, 420),
+                new Huffman.HuffmanNode(421, 422),
+                new Huffman.HuffmanNode(135, 16),
+                new Huffman.HuffmanNode(423, 8),
+                new Huffman.HuffmanNode(424, 425),
+                new Huffman.HuffmanNode(426, 4),
+                new Huffman.HuffmanNode(427, 428),
+                new Huffman.HuffmanNode(429, 430),
+                new Huffman.HuffmanNode(431, 432),
+                new Huffman.HuffmanNode(433, 434),
+                new Huffman.HuffmanNode(435, 436),
+                new Huffman.HuffmanNode(437, 438),
+                new Huffman.HuffmanNode(439, 2),
+                new Huffman.HuffmanNode(64, 440),
+                new Huffman.HuffmanNode(441, 442),
+                new Huffman.HuffmanNode(443, 444),
+                new Huffman.HuffmanNode(445, 446),
+                new Huffman.HuffmanNode(447, 448),
+                new Huffman.HuffmanNode(449, 450),
+                new Huffman.HuffmanNode(240, 451),
+                new Huffman.HuffmanNode(248, 452),
+                new Huffman.HuffmanNode(32, 453),
+                new Huffman.HuffmanNode(454, 7),
+                new Huffman.HuffmanNode(252, 455),
+                new Huffman.HuffmanNode(15, 456),
+                new Huffman.HuffmanNode(224, 457),
+                new Huffman.HuffmanNode(3, 63),
+                new Huffman.HuffmanNode(458, 31),
+                new Huffman.HuffmanNode(459, 460),
+                new Huffman.HuffmanNode(127, 461),
+                new Huffman.HuffmanNode(192, 462),
+                new Huffman.HuffmanNode(463, 254),
+                new Huffman.HuffmanNode(464, 465),
+                new Huffman.HuffmanNode(466, 467),
+                new Huffman.HuffmanNode(468, 469),
+                new Huffman.HuffmanNode(470, 471),
+                new Huffman.HuffmanNode(128, 472),
+                new Huffman.HuffmanNode(1, 473),
+                new Huffman.HuffmanNode(474, 475),
+                new Huffman.HuffmanNode(476, 477),
+                new Huffman.HuffmanNode(478, 479),
+                new Huffman.HuffmanNode(480, 481),
+                new Huffman.HuffmanNode(482, 483),
+                new Huffman.HuffmanNode(484, 485),
+                new Huffman.HuffmanNode(486, 487),
+                new Huffman.HuffmanNode(488, 489),
+                new Huffman.HuffmanNode(490, 491),
+                new Huffman.HuffmanNode(492, 493),
+                new Huffman.HuffmanNode(494, 495),
+                new Huffman.HuffmanNode(496, 497),
+                new Huffman.HuffmanNode(498, 499),
+                new Huffman.HuffmanNode(500, 501),
+                new Huffman.HuffmanNode(502, 503),
+                new Huffman.HuffmanNode(504, 505),
+                new Huffman.HuffmanNode(506, 255),
+                new Huffman.HuffmanNode(507, 0),
+                new Huffman.HuffmanNode(508, 509),
+                new Huffman.HuffmanNode(0, 0)
+        };
+    }
+
+    private static int[] createOffsetsV112() {
+        return new int[] {
+                0, 712, 720, 737, 1993, 8488, 9478, 10827, 12975, 15162, 17172, 19454,
+                21904, 23868, 26007, 27887, 28528, 28541, 29291, 30053, 30803, 31469, 32096, 32499,
+                32558, 32613, 32665, 32717, 32769, 32782, 33678, 34568, 35460, 36378, 37265, 38070,
+                38915, 39900, 40941, 41632, 42380, 43091, 43779, 44477, 45148, 45909, 46590, 47195,
+                47820, 48495, 48807, 49294, 50080, 50997, 52122, 52976, 53830, 54647, 55511, 56554,
+                57757, 59059, 60001, 60982, 61746, 62224, 63379, 64590, 65790, 67045, 67930, 68818,
+                69710, 70504, 71165, 71937, 72564, 73088, 73374, 73647, 74181, 74793, 75497, 76301,
+                77075, 77855, 78641, 79405, 80112, 80850, 81765, 82477, 83056, 83656, 84250, 84845,
+                85364, 85914, 86473, 86963, 87392, 87798, 88592, 89360, 90121, 90909, 91719, 92700,
+                93717, 94665, 95547, 96235, 96872, 97170, 97468, 97762, 98058, 98360, 98654, 99517,
+                99942, 100367, 101010, 101682, 102047, 102304, 102573, 102830, 103098, 103319, 103541, 103762,
+                103985, 104207, 104430, 104663, 104895, 105124, 105353, 105686, 106417, 106740, 106912, 107083,
+                107465, 107957, 108412, 109477, 110487, 111537, 112547, 113667, 114925, 116008, 117091, 118317,
+                119229, 119922, 120803, 121678, 122562, 123432, 124397, 125461, 126389, 127337, 128366, 129172,
+                129861, 130656, 131443, 131948, 132580, 133004, 133418, 133834, 134282, 134700, 135121, 135531,
+                135886, 136962, 138037, 138785, 139552, 140240, 140783, 141348, 141933, 142494, 142971, 143308,
+                143324, 144146, 145074, 146048, 147001, 148024, 149008, 150414, 151717, 153125, 154432, 155590,
+                156595, 157522, 158779, 159873, 161206, 162421, 163637, 164673, 166117, 167472, 168869, 169943,
+                171198, 172245, 173457, 175047, 176893, 178179, 179533, 181201, 183134, 184630, 185772, 186874,
+                188113, 189322, 190789, 192194, 193710, 195180, 196540, 197676, 198573, 199387, 200731, 201993,
+                203333, 204491, 205937, 207318, 208950, 210317, 211723, 213082, 214448, 215612, 216700, 217645,
+                218705, 219634, 220813, 221820, 223338, 224766, 225736, 226620, 227615, 228501, 229995, 231205,
+                232297, 233520, 234617, 236221, 237832, 239310, 240808, 242199, 243450, 244814, 246099, 247448,
+                248868, 250238, 251457, 252673, 253800, 254864, 256249, 257440, 258403, 259190, 260145, 260932,
+                261826, 262971, 264130, 265301, 266411, 267518, 268760, 269758, 270987, 271976, 273121, 274108,
+                275213, 276385, 277460, 278636, 279718, 280901, 282025, 283098, 284379, 285512, 286594, 287627,
+                287647, 289271, 289303, 290807, 291131, 291164, 291290, 291411, 291519, 291632, 291728, 291803,
+                291904, 292004, 292103, 292206, 292306, 292424, 292501, 292578, 292654, 292730, 292808, 292894,
+                292998, 293069, 293168, 293242, 293342, 293449, 293555, 293670, 293777, 293905, 293991, 294080,
+                294156, 294279, 294401, 294526, 294642, 294745, 294877, 294974, 295063, 295155, 295268, 295394,
+                295515, 295644, 295729, 295825, 295943, 296050, 296153, 296227, 296328, 296430, 296550, 296654,
+                296771, 296883, 296956, 297033, 297106, 297223, 297322, 297425, 297529, 297634, 297742, 297853,
+                297958, 298052, -1, -1, -1, -1, -1, 298156, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, 298221, 298277, 298359, 298443, 298519, 298608, 298683, 298757,
+                298838, 298930, 299012, 299088, 299178, 299251, 299343, 299435, 299526, 299606, 299692, 299774,
+                299848, 299917, 300002, 300085, 300177, 300267, 300345, 300419, 300475, 300531, 300587, 300643,
+                300699, 300755, 300811, -1, -1, 300871, 301008, 301129, 301264, 301394, 301508, 301622,
+                301732, 301834, 301940, 302039, 302144, 302280, 302412, 302546, 302680, 302809, 302944, 303073,
+                303209, 303305, 303408, 303515, 303614, 303718, 303776, 303889, 303978, 304100, 304220, 304325,
+                304462, 304596, 304727, 304862, 304992, 305103, 305206, 305278, 305398, 305498, 305609, 305713,
+                305785, 305905, 306005, 306122, 306245, 306358, 306449, 306550, 306651, 306758, 306869, 306969,
+                307082, 307203, 307292, 307411, 307527, 307647, 307779, 307907, 308017, 308129, 308246, 308362,
+                308485, 308608, 308714, 308832, 308949, 309616, 310215, 310787, 311421, 312055, 312503, 313071,
+                313672, 314260, 314807, 315409, 315998, 316553, 317208, 317821, 318283, 319109, 319587, 320070,
+                320626
+        };
+    }
+
+    private static int[] createOffsetsV113() {
+        return new int[] {
+                0, 719, 727, 744, 2006, 13123, 19612, 20601, 21932, 24070, 26241, 28244,
+                30511, 32941, 34898, 37026, 38900, 39541, 39554, 40305, 41068, 41820, 42487, 43114,
+                43515, 43574, 43629, 43681, 43733, 43785, 43798, 44694, 45585, 46477, 47394, 48282,
+                49088, 49932, 50919, 51959, 52648, 53399, 54111, 54800, 55498, 56170, 56931, 57612,
+                58220, 58843, 59520, 59832, 60319, 61106, 62025, 63153, 64011, 64872, 65692, 66560,
+                67608, 68813, 70116, 71059, 72040, 72804, 73283, 74436, 75648, 76850, 78105, 78991,
+                79881, 80776, 81572, 82236, 83013, 83642, 84167, 84453, 84726, 85260, 85874, 86579,
+                87382, 88159, 88939, 89725, 90491, 91200, 91942, 92858, 93570, 94151, 94752, 95347,
+                95944, 96466, 97019, 97581, 98072, 98502, 98909, 99711, 100487, 101254, 102045, 102858,
+                103850, 104871, 105824, 106712, 107404, 108043, 108341, 108638, 108932, 109227, 109529, 109823,
+                110685, 111108, 111531, 112175, 112848, 113213, 113470, 113738, 113995, 114263, 114484, 114706,
+                114929, 115154, 115377, 115601, 115834, 116066, 116295, 116524, 116856, 117589, 117912, 118085,
+                118258, 118641, 119133, 119589, 120663, 121677, 122732, 123752, 124878, 126142, 127230, 128321,
+                129551, 130462, 131155, 132043, 132919, 133805, 134682, 135652, 136719, 137650, 138605, 139635,
+                140441, 141130, 141928, 142719, 143225, 143858, 144282, 144696, 145113, 145563, 145982, 146404,
+                146813, 147167, 148241, 149315, 150063, 150833, 151523, 152069, 152636, 153223, 153785, 154263,
+                154599, 154615, 155439, 156369, 157344, 158297, 159320, 160304, 161719, 163031, 164449, 165757,
+                166926, 167918, 168835, 170077, 171162, 172482, 173689, 174905, 175940, 177387, 178747, 180143,
+                181217, 182472, 183518, 184726, 186312, 188151, 189432, 190785, 192449, 194374, 195867, 197009,
+                198112, 199358, 200577, 202049, 203458, 204972, 206440, 207805, 208945, 209849, 210668, 212014,
+                213277, 214622, 215785, 217229, 218611, 220249, 221620, 223023, 224383, 225758, 226928, 228021,
+                228969, 230031, 230962, 232140, 233146, 234676, 236111, 237088, 237976, 238977, 239867, 241359,
+                242576, 243673, 244902, 246003, 247605, 249214, 250690, 252187, 253582, 254838, 256205, 257494,
+                258837, 260247, 261608, 262830, 264049, 265177, 266247, 267631, 268826, 269790, 270579, 271535,
+                272322, 273215, 274351, 275516, 276692, 277808, 278920, 280161, 281157, 282381, 283370, 284513,
+                285499, 286608, 287781, 288858, 290032, 291113, 292300, 293430, 294508, 295790, 296929, 298016,
+                299054, 299074, 300698, 300730, 302228, 302552, 302585, 302712, 302834, 302941, 303053, 303151,
+                303227, 303327, 303427, 303526, 303629, 303729, 303847, 303924, 304001, 304077, 304153, 304231,
+                304317, 304421, 304492, 304591, 304665, 304765, 304872, 304978, 305093, 305198, 305326, 305414,
+                305503, 305580, 305702, 305822, 305946, 306060, 306163, 306294, 306391, 306480, 306572, 306684,
+                306809, 306930, 307058, 307142, 307238, 307355, 307462, 307564, 307637, 307738, 307840, 307959,
+                308063, 308180, 308292, 308364, 308441, 308513, 308629, 308727, 308830, 308934, 309039, 309147,
+                309258, 309364, 309457, -1, -1, -1, -1, -1, 309562, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, 309627, 309682, 309764, 309847, 309922, 310010, 310084,
+                310158, 310238, 310329, 310410, 310485, 310574, 310646, 310737, 310828, 310918, 310998, 311083,
+                311165, 311239, 311307, 311391, 311474, 311565, 311654, 311731, 311804, 311859, 311914, 311969,
+                312024, 312079, 312134, 312189, -1, -1, 312248, 312385, 312507, 312642, 312773, 312887,
+                313001, 313112, 313214, 313321, 313420, 313526, 313665, 313800, 313938, 314077, 314210, 314348,
+                314481, 314621, 314718, 314820, 314927, 315026, 315131, 315189, 315303, 315392, 315514, 315634,
+                315739, 315877, 316011, 316143, 316280, 316412, 316522, 316625, 316697, 316818, 316917, 317028,
+                317132, 317204, 317325, 317425, 317542, 317666, 317779, 317870, 317971, 318072, 318180, 318292,
+                318392, 318505, 318626, 318715, 318836, 318954, 319076, 319209, 319339, 319449, 319561, 319678,
+                319795, 319919, 320043, 320149, 320267, 320384, 321041, 321628, 322190, 322810, 323434, 323874,
+                324433, 325024, 325601, 326140, 326730, 327310, 327855, 328501, 329103, 329557, 330367, 330836,
+                331311, 331859, 336143
+        };
+    }
+
+    private static int[] createOffsetsV124() {
+        return new int[] {
+                0, 719, 727, 744, 2007, 13128, 19644, 20631, 21962, 24105, 26280, 28285,
+                30556, 32992, 34950, 37082, 38959, 39600, 39613, 40364, 41127, 41879, 42546, 43173,
+                43576, 43635, 43690, 43741, 43793, 43845, 43858, 44754, 45647, 46540, 47458, 48346,
+                49152, 49996, 50982, 52024, 52714, 53465, 54177, 54866, 55564, 56235, 56997, 57678,
+                58283, 58907, 59584, 59896, 60383, 61170, 62088, 63215, 64071, 64929, 65748, 66614,
+                67659, 68864, 70167, 71110, 72090, 72854, 73333, 74489, 75703, 76905, 78162, 79047,
+                79936, 80829, 81624, 82286, 83061, 83689, 84213, 84499, 84772, 85305, 85919, 86624,
+                87428, 88204, 88984, 89770, 90534, 91243, 91983, 92898, 93610, 94190, 94791, 95386,
+                95982, 96503, 97055, 97615, 98105, 98534, 98940, 99739, 100509, 101274, 102064, 102876,
+                103862, 104882, 105833, 106718, 107408, 108047, 108345, 108642, 108936, 109232, 109534, 109828,
+                110691, 111116, 111541, 112185, 112857, 113222, 113480, 113749, 114007, 114275, 114496, 114719,
+                114941, 115165, 115388, 115612, 115845, 116077, 116306, 116536, 116868, 117600, 117923, 118096,
+                118268, 118651, 119143, 119598, 120667, 121680, 122733, 123748, 124872, 126135, 127221, 128308,
+                129535, 130449, 131142, 132028, 132904, 133790, 134664, 135632, 136698, 137628, 138580, 139609,
+                140417, 141107, 141905, 142696, 143202, 143834, 144258, 144672, 145089, 145539, 145958, 146380,
+                146790, 147145, 148219, 149293, 150041, 150810, 151500, 152045, 152611, 153197, 153758, 154236,
+                154572, 154588, 155411, 156340, 157314, 158268, 159292, 160277, 161684, 162990, 164402, 165707,
+                166872, 167863, 168779, 170022, 171107, 172429, 173637, 174854, 175889, 177335, 178692, 180090,
+                181164, 182419, 183467, 184677, 186266, 188109, 189393, 190746, 192414, 194345, 195841, 196982,
+                198083, 199325, 200540, 202009, 203416, 204932, 206403, 207766, 208905, 209804, 210620, 211966,
+                213229, 214572, 215733, 217177, 218559, 220191, 221558, 222964, 224326, 225695, 226861, 227952,
+                228899, 229960, 230890, 232068, 233074, 234594, 236022, 236996, 237880, 238878, 239765, 241258,
+                242471, 243566, 244791, 245890, 247493, 249104, 250580, 252077, 253470, 254725, 256090, 257376,
+                258726, 260139, 261503, 262723, 263941, 265069, 266137, 267522, 268716, 269679, 270467, 271423,
+                272210, 273103, 274240, 275402, 276575, 277689, 278800, 280042, 281037, 282259, 283247, 284389,
+                285375, 286482, 287654, 288730, 289906, 290987, 292174, 293300, 294374, 295656, 296791, 297875,
+                298910, 298930, 300553, 300585, 302089, 302414, 302447, 302574, 302696, 302803, 302916, 303014,
+                303089, 303189, 303289, 303388, 303490, 303590, 303708, 303785, 303862, 303938, 304014, 304092,
+                304178, 304282, 304353, 304452, 304526, 304626, 304733, 304839, 304954, 305060, 305188, 305275,
+                305364, 305441, 305563, 305684, 305808, 305924, 306027, 306158, 306255, 306344, 306436, 306549,
+                306673, 306795, 306924, 307009, 307105, 307223, 307330, 307432, 307505, 307606, 307708, 307828,
+                307932, 308049, 308161, 308234, 308311, 308383, 308499, 308597, 308699, 308803, 308908, 309016,
+                309127, 309233, 309326, -1, -1, -1, -1, -1, 309431, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, 309496, 309551, 309633, 309716, 309791, 309879, 309953,
+                310027, 310107, 310198, 310279, 310354, 310443, 310515, 310606, 310697, 310787, 310867, 310952,
+                311033, 311107, 311175, 311259, 311342, 311433, 311522, 311599, 311672, 311727, 311782, 311837,
+                311892, 311947, 312002, 312057, -1, -1, 312116, 312254, 312376, 312512, 312643, 312757,
+                312871, 312982, 313084, 313190, 313289, 313394, 313532, 313665, 313801, 313937, 314068, 314205,
+                314335, 314473, 314570, 314672, 314779, 314878, 314982, 315040, 315154, 315242, 315364, 315484,
+                315589, 315727, 315861, 315993, 316130, 316262, 316373, 316477, 316549, 316670, 316769, 316880,
+                316984, 317056, 317177, 317276, 317393, 317516, 317629, 317720, 317821, 317922, 318030, 318142,
+                318242, 318355, 318476, 318565, 318685, 318802, 318922, 319053, 319182, 319292, 319404, 319521,
+                319637, 319760, 319883, 319989, 320107, 320224, 320890, 321489, 322061, 322694, 323329, 323779,
+                324349, 324950, 325538, 326086, 326688, 327278, 327833, 328487, 329099, 329562, 330385, 330865,
+                331349, 331906, 335994
+        };
+    }
+
+    private EgaGraphAbyss() {}
+}
