@@ -5,6 +5,11 @@
 Initial standalone Java 21 / LWJGL 3 release renamed to **Catajomb** (ported from CatacombGL 0.5.7).
 
 ### Added
+- Support for all remaining Catacomb games ported from CatacombGL:
+  - *Catacomb 3-D: The Descent* (v1.00 Big Box and v1.22 GOG), including the authentic framed control panel menu (extended with Catajomb dynamic lighting, wall height, texture upscaling, and ray-tracing options), high scores persistence (`CONFIG.C3D`), and the *Skull 'n' Bones* minigame.
+  - *The Catacomb Armageddon* (v1.02) including DOS save conversion and game detection.
+  - *The Catacomb Apocalypse* (v1.01) including DOS save conversion and game detection.
+- Quicksave (`F5`) and Quickload (`F6`) support using a dedicated `quicksave.sav` slot per game.
 - Java 21 + Maven + LWJGL 3 port of CatacombGL supporting *The Catacomb Abyss* (v1.12, v1.13 shareware, v1.24).
 - Vulkan 1.1+ default rendering backend with `--opengl` fallback.
 - Optional hardware-assisted Vulkan Ray Tracing (`VK_KHR_ray_query` + `VK_KHR_acceleration_structure` + Vulkan 1.2 `bufferDeviceAddress`):
@@ -22,4 +27,5 @@ Initial standalone Java 21 / LWJGL 3 release renamed to **Catajomb** (ported fro
 - GitHub CI workflow, issue templates, PR template, and documentation.
 
 ### Fixed
+- `ArrayIndexOutOfBoundsException` in `Level.isActorVisibleForPlayer` when actors or projectiles approach/leave level boundaries; clamped visibility and fog-of-war tile queries and stopped projectiles at map edges.
 - Sprite transparency rendering as black rectangles in Classic Mode (fixed source-over / destination-preserving alpha blending in Vulkan, added alpha discard in `catacomb.frag`, and fixed OpenGL offscreen FBO blit alpha handling).

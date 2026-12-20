@@ -12,7 +12,7 @@ assignees: ''
 - **GPU / driver**:
 - **Renderer**: Vulkan / OpenGL (`--opengl`)
 - **Ray Tracing**: Enabled / Disabled
-- **Game version**: Abyss v1.12 / v1.13 / v1.24
+- **Game version**: Catacomb 3-D v1.00 / v1.22 | Abyss v1.12 / v1.13 / v1.24 | Armageddon v1.02 | Apocalypse v1.01
 
 ## Steps to Reproduce
 1.

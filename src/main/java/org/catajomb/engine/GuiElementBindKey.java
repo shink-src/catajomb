@@ -8,11 +8,11 @@ import org.catajomb.input.MouseButton;
  * Key / mouse button binding widget.
  */
 public class GuiElementBindKey extends GuiElementClickable {
-    private final ControlsMap controlsMap;
-    private final ControlAction controlAction;
-    private final int offsetXValue;
-    private final RenderableText renderableText;
-    private boolean waitingForKey = false;
+    protected final ControlsMap controlsMap;
+    protected final ControlAction controlAction;
+    protected final int offsetXValue;
+    protected final RenderableText renderableText;
+    protected boolean waitingForKey = false;
 
     public GuiElementBindKey(
             PlayerInput playerInput,

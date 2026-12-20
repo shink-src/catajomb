@@ -7,9 +7,9 @@ import org.catajomb.input.KeyCode;
  * Toggle widget backed by a ConsoleVariableBool.
  */
 public class GuiElementBoolSelection extends GuiElementClickable {
-    private final ConsoleVariableBool cvarBool;
-    private final int offsetXValue;
-    private final RenderableText renderableText;
+    protected final ConsoleVariableBool cvarBool;
+    protected final int offsetXValue;
+    protected final RenderableText renderableText;
 
     public GuiElementBoolSelection(
             PlayerInput playerInput,

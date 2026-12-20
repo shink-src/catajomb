@@ -7,9 +7,9 @@ import org.catajomb.input.KeyCode;
  * Clickable / selectable button emitting a GuiEvent on activation.
  */
 public class GuiElementButton extends GuiElementClickable {
-    private String buttonLabel;
-    private final GuiEvent guiEventWhenActivated;
-    private final RenderableText renderableText;
+    protected String buttonLabel;
+    protected final GuiEvent guiEventWhenActivated;
+    protected final RenderableText renderableText;
 
     public GuiElementButton(
             PlayerInput playerInput,

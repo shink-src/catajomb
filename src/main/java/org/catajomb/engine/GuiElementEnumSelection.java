@@ -7,9 +7,9 @@ import org.catajomb.input.KeyCode;
  * Multi-choice widget backed by a ConsoleVariableEnum.
  */
 public class GuiElementEnumSelection extends GuiElementClickable {
-    private final ConsoleVariableEnum cvarEnum;
-    private final int offsetXValue;
-    private final RenderableText renderableText;
+    protected final ConsoleVariableEnum cvarEnum;
+    protected final int offsetXValue;
+    protected final RenderableText renderableText;
 
     public GuiElementEnumSelection(
             PlayerInput playerInput,

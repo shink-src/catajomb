@@ -8,9 +8,9 @@ import org.catajomb.input.KeyCode;
  * Integer slider widget backed by a ConsoleVariableInt.
  */
 public class GuiElementIntSelection extends GuiElementClickable {
-    private final ConsoleVariableInt cvarInt;
-    private final int offsetXValue;
-    private final RenderableText renderableText;
+    protected final ConsoleVariableInt cvarInt;
+    protected final int offsetXValue;
+    protected final RenderableText renderableText;
 
     public GuiElementIntSelection(
             PlayerInput playerInput,

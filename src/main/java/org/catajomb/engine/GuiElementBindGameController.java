@@ -8,11 +8,11 @@ import org.catajomb.input.KeyCode;
  * Game controller button / trigger binding widget.
  */
 public class GuiElementBindGameController extends GuiElementClickable {
-    private final ControlsMap controlsMap;
-    private final ControlAction controlAction;
-    private final int offsetXValue;
-    private final RenderableText renderableText;
-    private boolean waitingForGameController = false;
+    protected final ControlsMap controlsMap;
+    protected final ControlAction controlAction;
+    protected final int offsetXValue;
+    protected final RenderableText renderableText;
+    protected boolean waitingForGameController = false;
 
     public GuiElementBindGameController(
             PlayerInput playerInput,

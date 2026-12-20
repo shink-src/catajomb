@@ -704,19 +704,25 @@ public class Level {
     }
 
     public boolean isTileVisibleForPlayer(int x, int y) {
+        if (x < 0 || x >= levelWidth || y < 0 || y >= levelHeight) {
+            return false;
+        }
         return visibilityMap[y * levelWidth + x];
     }
 
     public boolean isTileClearFromFogOfWar(int x, int y) {
+        if (x < 0 || x >= levelWidth || y < 0 || y >= levelHeight) {
+            return false;
+        }
         return fogOfWarMap[y * levelWidth + x];
     }
 
-    private boolean isActorVisibleForPlayer(Actor actor) {
+    boolean isActorVisibleForPlayer(Actor actor) {
         float actorSize = actor.getDecorateActor().size;
-        int xl = (int) (actor.getX() - actorSize);
-        int xh = (int) (actor.getX() + actorSize);
-        int yl = (int) (actor.getY() - actorSize);
-        int yh = (int) (actor.getY() + actorSize);
+        int xl = Math.max(0, (int) Math.floor(actor.getX() - actorSize));
+        int xh = Math.min(levelWidth - 1, (int) Math.floor(actor.getX() + actorSize));
+        int yl = Math.max(0, (int) Math.floor(actor.getY() - actorSize));
+        int yh = Math.min(levelHeight - 1, (int) Math.floor(actor.getY() + actorSize));
 
         boolean visible = false;
         for (int y = yl; y <= yh; y++) {

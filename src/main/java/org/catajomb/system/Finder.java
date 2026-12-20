@@ -5,6 +5,9 @@ import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.Map;
 import org.catajomb.abyss.GameDetectionAbyss;
+import org.catajomb.apocalypse.GameDetectionApocalypse;
+import org.catajomb.armageddon.GameDetectionArmageddon;
+import org.catajomb.cat3d.GameDetectionCatacomb3D;
 import org.catajomb.engine.ConfigurationSettings;
 import org.catajomb.engine.GameDetection;
 import org.catajomb.engine.GameId;
@@ -18,10 +21,10 @@ public class Finder {
             GameId.CATACOMB_ABYSS_V112, GameDetectionAbyss.ABYSS_FILES_V112,
             GameId.CATACOMB_ABYSS_V113, GameDetectionAbyss.ABYSS_FILES_V113,
             GameId.CATACOMB_ABYSS_V124, GameDetectionAbyss.ABYSS_FILES_V124,
-            GameId.CATACOMB_ARMAGEDDON_V102, Map.of(),
-            GameId.CATACOMB_APOCALYPSE_V101, Map.of(),
-            GameId.CATACOMB_3D_V100, Map.of(),
-            GameId.CATACOMB_3D_V122, Map.of());
+            GameId.CATACOMB_ARMAGEDDON_V102, GameDetectionArmageddon.ARMAGEDDON_FILES,
+            GameId.CATACOMB_APOCALYPSE_V101, GameDetectionApocalypse.APOCALYPSE_FILES,
+            GameId.CATACOMB_3D_V100, GameDetectionCatacomb3D.CATACOMB3D_FILES_V100,
+            GameId.CATACOMB_3D_V122, GameDetectionCatacomb3D.CATACOMB3D_FILES_V122);
 
     private static final Map<GameId, String> GOG_FOLDERS = Map.of(
             GameId.CATACOMB_ABYSS_V124, "Abyss",

@@ -9,12 +9,12 @@ import org.catajomb.input.KeyCode;
 public class GuiElementEditText extends GuiElementClickable {
     private static final GuiEvent BUSY_ACTION = new GuiEvent(GuiEvent.GUI_ACTION_BUSY, 0);
 
-    private final StringBuilder outputText;
-    private final String initialText;
-    private final RenderableText renderableText;
-    private final GuiEvent textCompleteAction;
-    private final int maxTextLength;
-    private boolean enteringText = false;
+    protected final StringBuilder outputText;
+    protected final String initialText;
+    protected final RenderableText renderableText;
+    protected final GuiEvent textCompleteAction;
+    protected final int maxTextLength;
+    protected boolean enteringText = false;
 
     public GuiElementEditText(
             PlayerInput playerInput,

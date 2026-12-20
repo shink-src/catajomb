@@ -2,7 +2,14 @@
 
 **Catajomb** is a Java 21 + LWJGL 3 source port of **Catacomb 3-D** and the **Catacomb Adventure** series, derived from Arno Ansems's [CatacombGL](https://github.com/ArnoAnsems/CatacombGL).
 
-Currently, the Java port supports **The Catacomb Abyss** (shareware v1.12, shareware v1.13, and registered v1.24).
+## Supported Games
+
+All four Catacomb 3-D games (7 versions) are supported:
+
+- **Catacomb 3-D: The Descent** (v1.00 Big Box and v1.22 GOG Catacombs Pack) — includes the authentic framed control panel menu (extended with Catajomb video/ray-tracing options), persistent high scores (`CONFIG.C3D`), and the built-in *Skull 'n' Bones* minigame.
+- **The Catacomb Abyss** (v1.12 shareware, v1.13 shareware, and v1.24 registered).
+- **The Catacomb Armageddon** (v1.02).
+- **The Catacomb Apocalypse** (v1.01).
 
 ## Features
 
@@ -83,10 +90,10 @@ glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/
 | `--abyss` | Skip the selector and launch *Catacomb Abyss* v1.24 (registered) |
 | `--abyss_sw12` | Launch *Catacomb Abyss* v1.12 (shareware) |
 | `--abyss_sw13` | Launch *Catacomb Abyss* v1.13 (shareware) |
-| `--descent` | Select *Catacomb 3-D: The Descent* v1.22 *(not yet playable in this build)* |
-| `--cat3d_100` | Select *Catacomb 3-D* v1.00 *(not yet playable in this build)* |
-| `--armageddon` | Select *Catacomb Armageddon* v1.02 *(not yet playable in this build)* |
-| `--apocalypse` | Select *Catacomb Apocalypse* v1.01 *(not yet playable in this build)* |
+| `--descent` | Skip the selector and launch *Catacomb 3-D: The Descent* v1.22 |
+| `--cat3d_100` | Launch *Catacomb 3-D* v1.00 |
+| `--armageddon` | Launch *Catacomb Armageddon* v1.02 |
+| `--apocalypse` | Launch *Catacomb Apocalypse* v1.01 |
 | `--opengl` | Use the OpenGL backend instead of Vulkan |
 | `--ini <file>` | Load/store configuration from `<file>` |
 | `--log <file>` | Write log output to `<file>` |
@@ -94,12 +101,12 @@ glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/
 
 ## Configuration & Controls
 
-- Configuration file paths:
-  - **Linux**: `~/.config/Catajomb/Catajomb.ini`
-  - **Windows**: `%APPDATA%\Catajomb\Catajomb.ini`
-  - **macOS**: `~/Library/Application Support/Catajomb/Catajomb.ini`
+- Configuration and Catacomb 3-D high score (`CONFIG.C3D`) paths:
+  - **Linux**: `~/.config/Catajomb/` (`Catajomb.ini`, `CONFIG.C3D`)
+  - **Windows**: `%APPDATA%\Catajomb\` (`Catajomb.ini`, `CONFIG.C3D`)
+  - **macOS**: `~/Library/Application Support/Catajomb/` (`Catajomb.ini`, `CONFIG.C3D`)
 - Movement, turning, and action keys can be customized in the in-game menu.
-- Reserved keys: `ESC` (menu), `F1`–`F10` (shortcuts such as `F3` save / `F4` load), number keys (scrolls), `Backspace` (cheats), and `~` (log).
+- Reserved keys: `ESC` (menu), `F1`–`F10` (shortcuts such as `F3` save / `F4` load / `F5` quicksave / `F6` quickload), number keys (scrolls), `Backspace` (cheats), and `~` (log).
 - Default automap key: `O`.
 
 ## License

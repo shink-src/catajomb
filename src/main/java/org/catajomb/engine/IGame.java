@@ -143,4 +143,7 @@ public interface IGame {
     boolean isCatacomb3D();
 
     boolean isCatacombAdventureSeries();
+
+    default void close() {
+    }
 }

@@ -4,7 +4,10 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import org.catajomb.abyss.GameAbyss;
+import org.catajomb.apocalypse.GameApocalypse;
+import org.catajomb.armageddon.GameArmageddon;
 import org.catajomb.audio.SoundDriver;
+import org.catajomb.cat3d.GameCatacomb3D;
 import org.catajomb.engine.CommandLineParser;
 import org.catajomb.engine.ConfigurationSettings;
 import org.catajomb.engine.EngineCore;
@@ -93,9 +96,14 @@ public final class CatajombMain {
             config.storeToFile(configFilePath);
 
             if (gameToStart != GameId.NOT_DETECTED && !window.shouldClose()) {
-                IGame game = createGame(gameToStart, finder.getGameFolder(gameToStart), renderer);
+                IGame game = createGame(gameToStart, finder.getGameFolder(gameToStart),
+                        system.getConfigurationFilePath(), renderer);
                 if (game != null) {
-                    runGameLoop(game, system, playerInput, config, renderer, window);
+                    try {
+                        runGameLoop(game, system, playerInput, config, renderer, window);
+                    } finally {
+                        game.close();
+                    }
                 }
             }
         } finally {
@@ -112,17 +120,33 @@ public final class CatajombMain {
     }
 
     private static boolean supportsGame(GameId gameId) {
-        return gameId == GameId.CATACOMB_ABYSS_V112
-                || gameId == GameId.CATACOMB_ABYSS_V113
-                || gameId == GameId.CATACOMB_ABYSS_V124;
+        return switch (gameId) {
+            case CATACOMB_ABYSS_V112,
+                    CATACOMB_ABYSS_V113,
+                    CATACOMB_ABYSS_V124,
+                    CATACOMB_ARMAGEDDON_V102,
+                    CATACOMB_APOCALYPSE_V101,
+                    CATACOMB_3D_V100,
+                    CATACOMB_3D_V122 -> true;
+            default -> false;
+        };
     }
 
-    private static IGame createGame(GameId gameId, Path gameFolder, IRenderer renderer) {
-        if (supportsGame(gameId)) {
-            return new GameAbyss(gameId, gameFolder, renderer);
-        }
-        Logging.getInstance().addLogMessage("Game not yet ported in this build: " + gameId);
-        return null;
+    private static IGame createGame(GameId gameId, Path gameFolder, Path configPath, IRenderer renderer) {
+        return switch (gameId) {
+            case CATACOMB_ABYSS_V112, CATACOMB_ABYSS_V113, CATACOMB_ABYSS_V124 ->
+                    new GameAbyss(gameId, gameFolder, renderer);
+            case CATACOMB_ARMAGEDDON_V102 ->
+                    new GameArmageddon(gameFolder, renderer);
+            case CATACOMB_APOCALYPSE_V101 ->
+                    new GameApocalypse(gameFolder, renderer);
+            case CATACOMB_3D_V100, CATACOMB_3D_V122 ->
+                    new GameCatacomb3D(gameId, gameFolder, configPath, renderer);
+            default -> {
+                Logging.getInstance().addLogMessage("Game not supported: " + gameId);
+                yield null;
+            }
+        };
     }
 
     private static GameId runGameSelection(
@@ -149,11 +173,23 @@ public final class CatajombMain {
             if (playerInput.isKeyJustPressed(KeyCode.KEY_1) && isGameLaunchable(finder, GameId.CATACOMB_ABYSS_V124)) {
                 return GameId.CATACOMB_ABYSS_V124;
             }
+            if (playerInput.isKeyJustPressed(KeyCode.KEY_2) && isGameLaunchable(finder, GameId.CATACOMB_ARMAGEDDON_V102)) {
+                return GameId.CATACOMB_ARMAGEDDON_V102;
+            }
+            if (playerInput.isKeyJustPressed(KeyCode.KEY_3) && isGameLaunchable(finder, GameId.CATACOMB_APOCALYPSE_V101)) {
+                return GameId.CATACOMB_APOCALYPSE_V101;
+            }
+            if (playerInput.isKeyJustPressed(KeyCode.KEY_4) && isGameLaunchable(finder, GameId.CATACOMB_3D_V122)) {
+                return GameId.CATACOMB_3D_V122;
+            }
             if (playerInput.isKeyJustPressed(KeyCode.KEY_5) && isGameLaunchable(finder, GameId.CATACOMB_ABYSS_V112)) {
                 return GameId.CATACOMB_ABYSS_V112;
             }
             if (playerInput.isKeyJustPressed(KeyCode.KEY_6) && isGameLaunchable(finder, GameId.CATACOMB_ABYSS_V113)) {
                 return GameId.CATACOMB_ABYSS_V113;
+            }
+            if (playerInput.isKeyJustPressed(KeyCode.KEY_7) && isGameLaunchable(finder, GameId.CATACOMB_3D_V100)) {
+                return GameId.CATACOMB_3D_V100;
             }
 
             if (playerInput.isKeyJustPressed(KeyCode.DOWN) && selectedSubFolder + 1 < subFolders.size()) {

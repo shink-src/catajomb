@@ -19,9 +19,9 @@ public class GuiElementList extends GuiElementBase {
     protected final int maxElementsDrawn;
     protected int firstElementDrawn = 0;
 
-    private final int elementWidth;
-    private final int elementHeight;
-    private int elementSelected = 0;
+    protected final int elementWidth;
+    protected final int elementHeight;
+    protected int elementSelected = 0;
     private final Picture cursorPicture;
     private final GuiEvent guiEventPlayBrowseSound;
 

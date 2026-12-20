@@ -24,6 +24,8 @@ import java.util.concurrent.ThreadLocalRandom;
  * Main engine orchestrator managing frame updates, AI, player physics, rendering, and saves.
  */
 public class EngineCore {
+    public static final String QUICKSAVE_NAME = "quicksave";
+
     private static final int VERSION_MAJOR = 0;
     private static final int VERSION_MINOR = 5;
     private static final int VERSION_LEVEL = 7;
@@ -136,9 +138,13 @@ public class EngineCore {
         EgaGraph egaGraph = game.getEgaGraph();
         ViewPorts.ViewPortRect3D viewArea = game.getOriginal3DViewArea();
         this.renderable3DScene = new Renderable3DScene(viewArea);
-        this.renderableAutoMapIso = new RenderableAutoMapIso(egaGraph.getFont(3), viewArea);
+        this.renderableAutoMapIso = new RenderableAutoMapIso(
+                (egaGraph != null) ? egaGraph.getFont(3) : null, viewArea);
         this.renderableAutoMapTopDown = new RenderableAutoMapTopDown(
-                egaGraph.getFont(3), viewArea, egaGraph.getTilesSize16(), egaGraph.getTilesSize16Masked());
+                (egaGraph != null) ? egaGraph.getFont(3) : null,
+                viewArea,
+                (egaGraph != null) ? egaGraph.getTilesSize16() : null,
+                (egaGraph != null) ? egaGraph.getTilesSize16Masked() : null);
         this.manaBar = new ManaBar(game.getManaBarConfig());
         this.savedGamesInDosFormat = new SavedGamesInDosFormat(game.getSavedGameInDosFormatConfig());
 
@@ -1015,6 +1021,14 @@ public class EngineCore {
             game.getAudioPlayer().stopMusic();
             gameTimer.pause();
         }
+        if (playerInput.isKeyJustPressed(KeyCode.F5)) {
+            quickSave();
+        }
+        if (playerInput.isKeyJustPressed(KeyCode.F6)) {
+            if (quickLoad()) {
+                return;
+            }
+        }
 
         if (state != State.HELP
                 && state != State.WARP_CHEAT_DIALOG
@@ -1796,8 +1810,9 @@ public class EngineCore {
         int yl = (radius > basey) ? 0 : (int) (basey - radius);
         int yh = Math.min((int) Math.ceil(basey + radius), level.getLevelHeight() - 1);
 
-        boolean moveOk = true;
-        for (int y = yl; y <= yh; y++) {
+        boolean moveOk = basex >= 0.0f && basey >= 0.0f
+                && basex < level.getLevelWidth() && basey < level.getLevelHeight();
+        for (int y = yl; moveOk && y <= yh; y++) {
             for (int x = xl; x <= xh; x++) {
                 boolean touchesTile = (Math.abs(basex - x - 0.5f) < size + 0.5f)
                         && (Math.abs(basey - y - 0.5f) < size + 0.5f);
@@ -2680,17 +2695,68 @@ public class EngineCore {
         }
     }
 
-    public void loadGameFromFileWithFullPath(Path filename) {
+    boolean quickSave() {
+        if (state != State.IN_GAME || level == null
+                || (level.getPlayerActor() != null && level.getPlayerActor().isDead())) {
+            return false;
+        }
+        if (!storeGameToFile(QUICKSAVE_NAME)) {
+            displayStatusMessage("Save Failed!", 2000);
+            return false;
+        }
+        if (!savedGames.contains(QUICKSAVE_NAME)) {
+            savedGames.add(QUICKSAVE_NAME);
+            if (menu != null) {
+                menu.addNewSavedGame(playerInput, QUICKSAVE_NAME);
+            }
+        }
+        Logging.getInstance().addLogMessage("Quicksaved game to " + QUICKSAVE_NAME + ".sav");
+        displayStatusMessage("Quicksaved!", 2000);
+        return true;
+    }
+
+    boolean quickLoad() {
+        if (state == State.EXIT_GAME) {
+            return false;
+        }
+        if (loadGameFromFile(QUICKSAVE_NAME)) {
+            startMusicIfNeeded();
+            displayStatusMessage("Quickloaded!", 2000);
+            return true;
+        }
+        displayStatusMessage("No Quicksave", 2000);
+        return false;
+    }
+
+    String getStatusMessage() {
+        return statusMessage;
+    }
+
+    Level getCurrentLevel() {
+        return level;
+    }
+
+    GameTimer getGameTimer() {
+        return gameTimer;
+    }
+
+    void setInGameLevelForTest(Level testLevel) {
+        this.level = testLevel;
+        this.warpToLevel = testLevel.getLevelIndex();
+        this.state = State.IN_GAME;
+    }
+
+    public boolean loadGameFromFileWithFullPath(Path filename) {
         if (!Files.exists(filename)) {
             Logging.getInstance().addLogMessage("WARNING: Unable to open file " + filename);
-            return;
+            return false;
         }
         try (InputStream in = new BufferedInputStream(Files.newInputStream(filename))) {
             Logging.getInstance().addLogMessage("Loading saved game " + filename);
             byte[] header = in.readNBytes(11);
             if (header.length < 11) {
                 Logging.getInstance().addLogMessage("WARNING: Unable to read header from " + filename);
-                return;
+                return false;
             }
             int versionMajorRead = LittleEndianStream.readUInt8(in);
             int versionMinorRead = LittleEndianStream.readUInt8(in);
@@ -2728,23 +2794,30 @@ public class EngineCore {
 
             playerActions.resetForNewLevel();
             manaBar.reset(configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_MANA_BAR).isEnabled());
+            takingChest = false;
+            readingScroll = NOT_READING_ANY_SCROLL;
+            keyToTake = KeyId.NO_KEY;
             warpToLevel = level.getLevelIndex();
-            menu.setActive(false);
+            if (menu != null) {
+                menu.setActive(false);
+            }
             state = State.IN_GAME;
 
-            timeStampOfPlayerPreviousFrame = timeStampOfPlayerCurrentFrame;
             timeStampOfPlayerCurrentFrame = gameTimer.getMillisecondsForPlayer();
-            timeStampOfWorldPreviousFrame = timeStampOfWorldCurrentFrame;
+            timeStampOfPlayerPreviousFrame = timeStampOfPlayerCurrentFrame;
             timeStampOfWorldCurrentFrame = gameTimer.getMilliSecondsForWorld();
+            timeStampOfWorldPreviousFrame = timeStampOfWorldCurrentFrame;
             timeStampFadeEffect = 0L;
+            return true;
         } catch (IOException e) {
             Logging.getInstance().addLogMessage("WARNING: Unable to open file " + filename);
+            return false;
         }
     }
 
-    private void loadGameFromFile(String filename) {
+    private boolean loadGameFromFile(String filename) {
         Path fullPath = system.getSavedGamesPath().resolve(game.getSavedGamesPath()).resolve(filename + ".sav");
-        loadGameFromFileWithFullPath(fullPath);
+        return loadGameFromFileWithFullPath(fullPath);
     }
 
     private void loadDosGameFromFile(String filename) {
@@ -2810,8 +2883,10 @@ public class EngineCore {
                 && (state == State.IN_GAME || state == State.GOD_MODE_CHEAT_DIALOG
                 || state == State.FREE_ITEMS_CHEAT_DIALOG || state == State.WARP_CHEAT_DIALOG
                 || state == State.AUTO_MAP_DIALOG)
-                && !menu.isActive()) {
-            game.getAudioPlayer().startMusic(0);
+                && (menu == null || !menu.isActive())) {
+            if (game.getAudioPlayer() != null) {
+                game.getAudioPlayer().startMusic(0);
+            }
         }
     }
 
