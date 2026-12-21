@@ -54,6 +54,8 @@ public class ConfigurationSettings {
     public static final int CVAR_ID_RT_REFLECTIONS = 53;
     public static final int CVAR_ID_SURFACE_RELIEF = 54;
     public static final int CVAR_ID_VOLUMETRIC_FOG = 55;
+    public static final int CVAR_ID_PATH_TRACING = 56;
+    public static final int CVAR_ID_RT_DENOISING = 57;
 
     public static final int CVAR_ITEM_ID_SCREEN_MODE_WINDOWED = 0;
     public static final int CVAR_ITEM_ID_SCREEN_MODE_FULLSCREEN = 1;
@@ -98,6 +100,10 @@ public class ConfigurationSettings {
     public static final int CVAR_ITEM_ID_STATUS_BAR_SIZE_MEDIUM = 1;
     public static final int CVAR_ITEM_ID_STATUS_BAR_SIZE_SMALL = 2;
 
+    public static final int CVAR_ITEM_ID_RT_DENOISING_OFF = 0;
+    public static final int CVAR_ITEM_ID_RT_DENOISING_STANDARD = 1;
+    public static final int CVAR_ITEM_ID_RT_DENOISING_HIGH = 2;
+
     public static float getStatusBarScale(int itemIndex) {
         return switch (itemIndex) {
             case CVAR_ITEM_ID_STATUS_BAR_SIZE_MEDIUM -> 0.75f;
@@ -122,6 +128,7 @@ public class ConfigurationSettings {
         cvarsBool.put(CVAR_ID_DEPTH_SHADING, new ConsoleVariableBool("Depth Shading", "depthshading", true));
         cvarsBool.put(CVAR_ID_DYNAMIC_LIGHTING, new ConsoleVariableBool("Dynamic Lighting", "dynamiclighting", true));
         cvarsBool.put(CVAR_ID_RAY_TRACING, new ConsoleVariableBool("Ray Tracing", "raytracing", false));
+        cvarsBool.put(CVAR_ID_PATH_TRACING, new ConsoleVariableBool("Path Tracing", "pathtracing", false));
         cvarsBool.put(CVAR_ID_RT_REFLECTIONS, new ConsoleVariableBool("RT Reflections", "rtreflections", true));
         cvarsBool.put(CVAR_ID_SURFACE_RELIEF, new ConsoleVariableBool("Surface Relief", "surfacerelief", true));
         cvarsBool.put(CVAR_ID_VOLUMETRIC_FOG, new ConsoleVariableBool("Volumetric Fog", "volumetricfog", true));
@@ -214,6 +221,12 @@ public class ConfigurationSettings {
                 new EnumItem("Small", "Small", "")
         ), CVAR_ITEM_ID_STATUS_BAR_SIZE_NORMAL));
 
+        cvarsEnum.put(CVAR_ID_RT_DENOISING, new ConsoleVariableEnum("RT Denoising", "rtdenoising", List.of(
+                new EnumItem("Off", "Off", ""),
+                new EnumItem("Standard", "Standard", ""),
+                new EnumItem("High", "High", "")
+        ), CVAR_ITEM_ID_RT_DENOISING_STANDARD));
+
         cvarsInt.put(CVAR_ID_FOV, new ConsoleVariableInt("Field Of View (Y)", "fov", 20, 45, 25));
         cvarsInt.put(CVAR_ID_MOUSE_SENSITIVITY, new ConsoleVariableInt("Mouse Sensitiv.", "mouseSensitivity", 1, 20, 10));
         cvarsInt.put(CVAR_ID_TURN_SPEED, new ConsoleVariableInt("Turn Speed", "turnSpeed", 100, 250, 100));
@@ -242,7 +255,7 @@ public class ConfigurationSettings {
                     CVAR_ID_PATH_ABYSS_V112, CVAR_ID_PATH_ABYSS_V113, CVAR_ID_PATH_ABYSS_V124,
                     CVAR_ID_PATH_ARMAGEDDON_V102, CVAR_ID_PATH_APOCALYPSE_V101,
                     CVAR_ID_PATH_CATACOMB3D_V100, CVAR_ID_PATH_CATACOMB3D_V122,
-                    CVAR_ID_SCREEN_MODE, CVAR_ID_DEPTH_SHADING, CVAR_ID_DYNAMIC_LIGHTING, CVAR_ID_RAY_TRACING, CVAR_ID_RT_REFLECTIONS, CVAR_ID_SURFACE_RELIEF, CVAR_ID_VOLUMETRIC_FOG, CVAR_ID_WALL_HEIGHT, CVAR_ID_STATUS_BAR_SIZE, CVAR_ID_SHOW_FPS_MODE,
+                    CVAR_ID_SCREEN_MODE, CVAR_ID_DEPTH_SHADING, CVAR_ID_DYNAMIC_LIGHTING, CVAR_ID_RAY_TRACING, CVAR_ID_PATH_TRACING, CVAR_ID_RT_REFLECTIONS, CVAR_ID_SURFACE_RELIEF, CVAR_ID_VOLUMETRIC_FOG, CVAR_ID_RT_DENOISING, CVAR_ID_WALL_HEIGHT, CVAR_ID_STATUS_BAR_SIZE, CVAR_ID_SHOW_FPS_MODE,
                     CVAR_ID_VSYNC, CVAR_ID_ASPECT_RATIO, CVAR_ID_TEXTURE_FILTER, CVAR_ID_TEXTURE_UPSCALE, CVAR_ID_FOV,
                     CVAR_ID_SCREEN_RESOLUTION, CVAR_ID_CAMERA_POSITION,
                     CVAR_ID_WINDOWED_SCREEN_WIDTH, CVAR_ID_WINDOWED_SCREEN_HEIGHT,
@@ -317,9 +330,11 @@ public class ConfigurationSettings {
         serializeCVar(sb, CVAR_ID_DEPTH_SHADING);
         serializeCVar(sb, CVAR_ID_DYNAMIC_LIGHTING);
         serializeCVar(sb, CVAR_ID_RAY_TRACING);
+        serializeCVar(sb, CVAR_ID_PATH_TRACING);
         serializeCVar(sb, CVAR_ID_RT_REFLECTIONS);
         serializeCVar(sb, CVAR_ID_SURFACE_RELIEF);
         serializeCVar(sb, CVAR_ID_VOLUMETRIC_FOG);
+        serializeCVar(sb, CVAR_ID_RT_DENOISING);
         serializeCVar(sb, CVAR_ID_WALL_HEIGHT);
         serializeCVar(sb, CVAR_ID_STATUS_BAR_SIZE);
         serializeCVar(sb, CVAR_ID_SHOW_FPS_MODE);
@@ -444,9 +459,11 @@ public class ConfigurationSettings {
         getCVarBool(CVAR_ID_DEPTH_SHADING).setEnabled(false);
         getCVarBool(CVAR_ID_DYNAMIC_LIGHTING).setEnabled(false);
         getCVarBool(CVAR_ID_RAY_TRACING).setEnabled(false);
+        getCVarBool(CVAR_ID_PATH_TRACING).setEnabled(false);
         getCVarBool(CVAR_ID_RT_REFLECTIONS).setEnabled(false);
         getCVarBool(CVAR_ID_SURFACE_RELIEF).setEnabled(false);
         getCVarBool(CVAR_ID_VOLUMETRIC_FOG).setEnabled(false);
+        getCVarEnum(CVAR_ID_RT_DENOISING).setItemIndex(CVAR_ITEM_ID_RT_DENOISING_OFF);
         getCVarEnum(CVAR_ID_WALL_HEIGHT).setItemIndex(CVAR_ITEM_ID_WALL_HEIGHT_NORMAL);
         getCVarEnum(CVAR_ID_STATUS_BAR_SIZE).setItemIndex(CVAR_ITEM_ID_STATUS_BAR_SIZE_NORMAL);
         getCVarBool(CVAR_ID_ALWAYS_RUN).setEnabled(false);

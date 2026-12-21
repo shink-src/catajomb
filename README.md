@@ -14,7 +14,12 @@ All four Catacomb 3-D games (7 versions) are supported:
 ## Features
 
 - **Vulkan renderer (default)** with an `--opengl` fallback backend.
+- **Optional hardware-assisted Vulkan Path Tracing** (Video Menu → `Path Tracing`, same Vulkan 1.2 ray-query requirements):
+  - Multi-bounce Monte Carlo global illumination (2 SPP × 3 bounces per pixel) with diffuse color bleeding and GGX glossy reflections on water and stone (matte grass and dirt).
+  - Soft area-light Next-Event Estimation shadows for the player lantern, dynamic projectiles/explosions, and emissive sky/lightning ceilings.
+  - Albedo demodulation, temporal reprojection with variance clamping, multi-scale À-Trous wavelet spatial denoising (`RT Denoising`: `Off` / `Standard` / `High`), linear HDR volumetric fog with Interleaved Gradient Noise, ACES filmic tone mapping, and exact depth output for additive explosion effects.
 - **Optional hardware-assisted Vulkan Ray Tracing** (`VK_KHR_ray_query` + `VK_KHR_acceleration_structure` + Vulkan 1.2 `bufferDeviceAddress`):
+  - Configurable **RT Denoising** (`Off` / `Standard` / `High`) shared across both Ray Tracing and Path Tracing: temporally jittered ambient occlusion, variance-clamped temporal accumulation, multi-scale À-Trous wavelet filtering on demodulated lighting (keeping EGA / Scale2x / Scale4x textures sharp), and 16-/24-step IGN volumetric fog.
   - Ray-traced point-light shadows and hemisphere ambient occlusion.
   - Ray-traced floor reflections on water and stone surfaces.
   - Procedural 3×3 Sobel wall normal maps and surface relief specular lighting.
@@ -81,6 +86,12 @@ glslc -fshader-stage=vertex src/main/resources/shaders/catacomb.vert -o src/main
 glslc -fshader-stage=fragment src/main/resources/shaders/catacomb.frag -o src/main/resources/shaders/catacomb.frag.spv
 glslc --target-env=vulkan1.2 -fshader-stage=vertex src/main/resources/shaders/catacomb_rt.vert -o src/main/resources/shaders/catacomb_rt.vert.spv
 glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/catacomb_rt.frag -o src/main/resources/shaders/catacomb_rt.frag.spv
+glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/catacomb_pt.frag -o src/main/resources/shaders/catacomb_pt.frag.spv
+glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/catacomb_rt_mrt.frag -o src/main/resources/shaders/catacomb_rt_mrt.frag.spv
+glslc --target-env=vulkan1.2 -fshader-stage=vertex src/main/resources/shaders/catacomb_pt_post.vert -o src/main/resources/shaders/catacomb_pt_post.vert.spv
+glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/catacomb_pt_temporal.frag -o src/main/resources/shaders/catacomb_pt_temporal.frag.spv
+glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/catacomb_pt_atrous.frag -o src/main/resources/shaders/catacomb_pt_atrous.frag.spv
+glslc --target-env=vulkan1.2 -fshader-stage=fragment src/main/resources/shaders/catacomb_pt_display.frag -o src/main/resources/shaders/catacomb_pt_display.frag.spv
 ```
 
 ## Command-Line Options

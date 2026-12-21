@@ -45,9 +45,11 @@ public class Renderable3DScene {
     private boolean depthShading = true;
     private boolean dynamicLighting = false;
     private boolean rayTracing = false;
+    private boolean pathTracing = false;
     private boolean rtReflections = true;
     private boolean surfaceRelief = true;
     private boolean volumetricFog = true;
+    private int rtDenoising = ConfigurationSettings.CVAR_ITEM_ID_RT_DENOISING_STANDARD;
     private boolean waterLevel = false;
     private float timeSeconds = 0.0f;
     private float wallHeight = WALL_HEIGHT_NORMAL;
@@ -232,6 +234,14 @@ public class Renderable3DScene {
         return rayTracing;
     }
 
+    public void setPathTracing(boolean pathTracing) {
+        this.pathTracing = pathTracing;
+    }
+
+    public boolean getPathTracing() {
+        return pathTracing;
+    }
+
     public void setRtReflections(boolean rtReflections) {
         this.rtReflections = rtReflections;
     }
@@ -254,6 +264,14 @@ public class Renderable3DScene {
 
     public boolean getVolumetricFog() {
         return volumetricFog;
+    }
+
+    public void setRtDenoising(int rtDenoising) {
+        this.rtDenoising = rtDenoising;
+    }
+
+    public int getRtDenoising() {
+        return rtDenoising;
     }
 
     public void setWaterLevel(boolean waterLevel) {

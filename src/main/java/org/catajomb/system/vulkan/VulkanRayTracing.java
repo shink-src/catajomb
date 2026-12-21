@@ -52,7 +52,7 @@ import org.lwjgl.vulkan.VkWriteDescriptorSetAccelerationStructureKHR;
 public final class VulkanRayTracing {
     public static final int MAX_RT_TRIANGLES = 4096;
     public static final int MAX_RT_LIGHTS = 64;
-    public static final int RT_UBO_BYTES = 80 + (MAX_RT_LIGHTS * 32); // 2128 bytes std140
+    public static final int RT_UBO_BYTES = 80 + (MAX_RT_LIGHTS * 32) + 32; // 2160 bytes std140
     public static final int RT_WALL_META_STRIDE = 32; // two vec4 per triangle
     public static final int FLOOR_MATERIAL_STONE = 0;
     public static final int FLOOR_MATERIAL_WATER = 1;
@@ -229,6 +229,10 @@ public final class VulkanRayTracing {
     }
 
     public static void packSceneUniformData(Renderable3DScene scene, ByteBuffer dst) {
+        packSceneUniformData(scene, dst, 0);
+    }
+
+    public static void packSceneUniformData(Renderable3DScene scene, ByteBuffer dst, int frameIndex) {
         // cameraPosFlags (offset 0, 16 bytes)
         dst.putFloat(0, scene.getCameraX());
         dst.putFloat(4, scene.getCameraY());
@@ -277,6 +281,21 @@ public final class VulkanRayTracing {
             dst.putFloat(base + 24, l.blue());
             dst.putFloat(base + 28, l.intensity());
         }
+
+        // floorColorFrame (offset 2128, 16 bytes)
+        EgaColor.RgbColor floorRgb = EgaColor.egaToRgb(scene.get3DTiles().getFloorColor());
+        dst.putFloat(2128, floorRgb.red() / 255.0f);
+        dst.putFloat(2132, floorRgb.green() / 255.0f);
+        dst.putFloat(2136, floorRgb.blue() / 255.0f);
+        dst.putFloat(2140, (float) (frameIndex & 0xFFFF));
+
+        // ptParams (offset 2144, 16 bytes)
+        float skyEmission = VulkanPathTracing.computeSkyEmissionStrength(
+                scene.get3DTiles().getCeilingColor(), scene.get3DTiles().getFloorColor());
+        dst.putFloat(2144, scene.getPathTracing() ? 1.0f : 0.0f);
+        dst.putFloat(2148, 3.0f);
+        dst.putFloat(2152, 2.0f);
+        dst.putFloat(2156, skyEmission);
     }
 
     public void init(
@@ -480,22 +499,35 @@ public final class VulkanRayTracing {
         return rtPipelineLayout;
     }
 
+    public long getDescriptorSetLayout() {
+        return rtDescriptorSetLayout;
+    }
+
     public long getDescriptorSet(int frameIndex) {
         return rtDescriptorSets[frameIndex];
     }
 
     public void recordBuild(VkCommandBuffer cmd, int frameIndex, Renderable3DScene scene) {
-        recordBuild(cmd, frameIndex, scene, null);
+        recordBuild(cmd, frameIndex, scene, null, 0);
     }
 
     public void recordBuild(
             VkCommandBuffer cmd, int frameIndex, Renderable3DScene scene, Map<Integer, float[]> textureAvgColors) {
+        recordBuild(cmd, frameIndex, scene, textureAvgColors, 0);
+    }
+
+    public void recordBuild(
+            VkCommandBuffer cmd,
+            int frameIndex,
+            Renderable3DScene scene,
+            Map<Integer, float[]> textureAvgColors,
+            int ptFrameCounter) {
         FloatBuffer vtxFloats = vertexMapped[frameIndex].asFloatBuffer();
         vtxFloats.clear();
         int triCount = extractWallTrianglesAndMetadata(
                 scene.getWalls(), DynamicLight.FLOOR_Z, scene.getCeilingZ(),
                 textureAvgColors, vtxFloats, wallMetaMapped[frameIndex]);
-        packSceneUniformData(scene, uboMapped[frameIndex]);
+        packSceneUniformData(scene, uboMapped[frameIndex], ptFrameCounter);
 
         try (MemoryStack stack = MemoryStack.stackPush()) {
             // 1. Build BLAS from wall triangles

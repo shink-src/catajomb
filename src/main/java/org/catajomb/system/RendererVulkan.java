@@ -11,6 +11,7 @@ import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.catajomb.engine.ConfigurationSettings;
 import org.catajomb.engine.DynamicLight;
 import org.catajomb.engine.EgaColor;
 import org.catajomb.engine.ExplosionEffect;
@@ -32,6 +33,7 @@ import org.catajomb.engine.RenderableTiles;
 import org.catajomb.engine.TextureAtlas;
 import org.catajomb.engine.ViewPorts;
 import org.catajomb.system.vulkan.Matrix4f;
+import org.catajomb.system.vulkan.VulkanPathTracing;
 import org.catajomb.system.vulkan.VulkanRayTracing;
 import org.catajomb.system.vulkan.VulkanShaderLoader;
 import org.lwjgl.PointerBuffer;
@@ -231,6 +233,9 @@ public class RendererVulkan implements IRenderer {
     private long rtVertShaderModule = VK10.VK_NULL_HANDLE;
     private long rtFragShaderModule = VK10.VK_NULL_HANDLE;
     private VulkanRayTracing vulkanRayTracing;
+    private VulkanPathTracing vulkanPathTracing;
+    private int ptFrameCounter = 0;
+    private boolean ptRenderedThisFrame = false;
     private long rtPipeline3DWallCull = VK10.VK_NULL_HANDLE;
     private long rtPipeline3DTileNoWrite = VK10.VK_NULL_HANDLE;
     private long rtPipeline3DSpriteBlend = VK10.VK_NULL_HANDLE;
@@ -321,6 +326,12 @@ public class RendererVulkan implements IRenderer {
         if (rayTracingSupported) {
             vulkanRayTracing = new VulkanRayTracing();
             vulkanRayTracing.init(physicalDevice, device, descriptorSetLayout, MAX_FRAMES_IN_FLIGHT);
+            vulkanPathTracing = new VulkanPathTracing();
+            vulkanPathTracing.init(
+                    physicalDevice, device, graphicsQueue, commandPool,
+                    depthFormat, samplerNearest, samplerLinear,
+                    rtVertShaderModule, vulkanRayTracing.getPipelineLayout(),
+                    vulkanRayTracing.getDescriptorSetLayout());
         }
         createSwapchainObjects();
         createOffscreenRenderPassAndPipelines();
@@ -436,6 +447,7 @@ public class RendererVulkan implements IRenderer {
             batchDescriptorSet = VK10.VK_NULL_HANDLE;
             resetBoundState();
             mainRenderPassActive = false;
+            ptRenderedThisFrame = false;
             frameActive = true;
         }
     }
@@ -479,6 +491,9 @@ public class RendererVulkan implements IRenderer {
             }
 
             currentFrame = (currentFrame + 1) % MAX_FRAMES_IN_FLIGHT;
+            if (!ptRenderedThisFrame && vulkanPathTracing != null) {
+                vulkanPathTracing.invalidateHistory();
+            }
             frameActive = false;
         }
     }
@@ -496,6 +511,10 @@ public class RendererVulkan implements IRenderer {
 
         destroyOffscreenTarget();
         destroyOffscreenPipelines();
+        if (vulkanPathTracing != null) {
+            vulkanPathTracing.destroy();
+            vulkanPathTracing = null;
+        }
         if (vulkanRayTracing != null) {
             vulkanRayTracing.destroy();
             vulkanRayTracing = null;
@@ -924,10 +943,21 @@ public class RendererVulkan implements IRenderer {
             return;
         }
 
-        boolean useRt = rayTracingSupported && vulkanRayTracing != null
+        boolean usePt = rayTracingSupported && vulkanRayTracing != null && vulkanPathTracing != null
+                && scene.getPathTracing() && !mainRenderPassActive;
+        boolean useRt = !usePt && rayTracingSupported && vulkanRayTracing != null
                 && scene.getRayTracing() && !mainRenderPassActive;
-        if (useRt) {
-            vulkanRayTracing.recordBuild(commandBuffers[currentFrame], currentFrame, scene, textureAvgColors);
+        boolean useDenoisedRt = useRt && vulkanPathTracing != null
+                && scene.getRtDenoising() != ConfigurationSettings.CVAR_ITEM_ID_RT_DENOISING_OFF;
+        boolean useMrtPipeline = usePt || useDenoisedRt;
+        int denoisingMode = scene.getRtDenoising();
+        if (usePt || useRt) {
+            if (useMrtPipeline) {
+                ptFrameCounter++;
+            }
+            vulkanRayTracing.recordBuild(
+                    commandBuffers[currentFrame], currentFrame, scene, textureAvgColors,
+                    useMrtPipeline ? ptFrameCounter : 0);
         }
 
         if (scene.getOriginalScreenResolution() && !mainRenderPassActive) {
@@ -939,6 +969,10 @@ public class RendererVulkan implements IRenderer {
 
             double aspect = (double) bufferWidth / ((double) bufferHeight * 1.2);
             float[] mvp = buildCameraMvp(scene, aspect);
+
+            if (useMrtPipeline) {
+                recordMrtAndDenoisePasses(scene, mvp, bufferWidth, bufferHeight, usePt, denoisingMode);
+            }
 
             try (MemoryStack stack = MemoryStack.stackPush()) {
                 VkClearValue.Buffer clearValues = VkClearValue.calloc(2, stack);
@@ -958,7 +992,14 @@ public class RendererVulkan implements IRenderer {
                 batchVertexCount = 0;
                 VK10.vkCmdBeginRenderPass(commandBuffers[currentFrame], rpBegin, VK10.VK_SUBPASS_CONTENTS_INLINE);
 
-                if (useRt) {
+                if (useMrtPipeline) {
+                    vulkanPathTracing.recordDisplayPass(
+                            commandBuffers[currentFrame], true,
+                            vulkanRayTracing.getDescriptorSet(currentFrame),
+                            mvp, 0, 0, bufferWidth, bufferHeight, usePt, denoisingMode);
+                    resetBoundState();
+                    ptRenderedThisFrame = true;
+                } else if (useRt) {
                     render3DGeometryRayTraced(scene, mvp, 0, 0, bufferWidth, bufferHeight,
                             rtOffscreenTileNoWrite, rtOffscreenWallCull, rtOffscreenSpriteBlend);
                 } else {
@@ -989,7 +1030,6 @@ public class RendererVulkan implements IRenderer {
             return;
         }
 
-        ensureMainRenderPassActive();
         ViewPorts.ViewPortRect3D glRect = ViewPorts.get3D(
                 swapchainWidth, swapchainHeight, scene.getAspectRatio(), scene.getActive3DViewArea());
         Matrix4f.ViewportRect vp = Matrix4f.glViewportToVulkan(
@@ -997,7 +1037,20 @@ public class RendererVulkan implements IRenderer {
         double aspect = (double) glRect.width / (double) Math.max(1, glRect.height);
         float[] mvp = buildCameraMvp(scene, aspect);
 
-        if (useRt) {
+        if (useMrtPipeline) {
+            recordMrtAndDenoisePasses(scene, mvp, vp.width(), vp.height(), usePt, denoisingMode);
+        }
+
+        ensureMainRenderPassActive();
+
+        if (useMrtPipeline) {
+            vulkanPathTracing.recordDisplayPass(
+                    commandBuffers[currentFrame], false,
+                    vulkanRayTracing.getDescriptorSet(currentFrame),
+                    mvp, vp.x(), vp.y(), vp.width(), vp.height(), usePt, denoisingMode);
+            resetBoundState();
+            ptRenderedThisFrame = true;
+        } else if (useRt) {
             render3DGeometryRayTraced(scene, mvp, vp.x(), vp.y(), vp.width(), vp.height(),
                     rtPipeline3DTileNoWrite, rtPipeline3DWallCull, rtPipeline3DSpriteBlend);
         } else {
@@ -1008,6 +1061,25 @@ public class RendererVulkan implements IRenderer {
             renderExplosionEffects(scene, mvp, aspect, vp.x(), vp.y(), vp.width(), vp.height(),
                     pipeline3DAdditive, pipeline2DAdditive);
         }
+    }
+
+    private void recordMrtAndDenoisePasses(
+            Renderable3DScene scene, float[] mvp, int width, int height, boolean isPathTracing, int denoisingMode) {
+        vulkanPathTracing.ensureTargets(width, height);
+        resetBoundState();
+        batchPipeline = VK10.VK_NULL_HANDLE;
+        batchVertexCount = 0;
+        vulkanPathTracing.beginTracePass(commandBuffers[currentFrame]);
+        long tilePl = isPathTracing ? vulkanPathTracing.getTilePipeline() : vulkanPathTracing.getRtMrtTilePipeline();
+        long wallPl = isPathTracing ? vulkanPathTracing.getWallPipeline() : vulkanPathTracing.getRtMrtWallPipeline();
+        long spritePl = isPathTracing ? vulkanPathTracing.getSpritePipeline() : vulkanPathTracing.getRtMrtSpritePipeline();
+        render3DGeometryRayTraced(scene, mvp, 0, 0, width, height, tilePl, wallPl, spritePl);
+        flushBatch();
+        VK10.vkCmdEndRenderPass(commandBuffers[currentFrame]);
+        resetBoundState();
+        vulkanPathTracing.recordTemporalPass(commandBuffers[currentFrame], scene, mvp, isPathTracing, denoisingMode);
+        vulkanPathTracing.recordAtrousPasses(commandBuffers[currentFrame], denoisingMode);
+        resetBoundState();
     }
 
     private void renderExplosionEffects(
@@ -2738,6 +2810,9 @@ public class RendererVulkan implements IRenderer {
             rtPipeline3DSpriteBlend = createPipeline(mainRenderPass, rtVertShaderModule, rtFragShaderModule,
                     rtLayout, true, false, true, VK10.VK_CULL_MODE_NONE);
         }
+        if (rayTracingSupported && vulkanPathTracing != null) {
+            vulkanPathTracing.recreateMainDisplayPipeline(mainRenderPass);
+        }
 
         swapchainFramebuffers = new long[swapchainImageViews.length];
         for (int i = 0; i < swapchainImageViews.length; i++) {
@@ -2787,6 +2862,9 @@ public class RendererVulkan implements IRenderer {
         rtPipeline3DTileNoWrite = VK10.VK_NULL_HANDLE;
         destroyPipeline(rtPipeline3DSpriteBlend);
         rtPipeline3DSpriteBlend = VK10.VK_NULL_HANDLE;
+        if (vulkanPathTracing != null) {
+            vulkanPathTracing.destroyMainDisplayPipeline();
+        }
 
         if (mainRenderPass != VK10.VK_NULL_HANDLE) {
             VK10.vkDestroyRenderPass(device, mainRenderPass, null);
@@ -2846,6 +2924,9 @@ public class RendererVulkan implements IRenderer {
             rtOffscreenSpriteBlend = createPipeline(offscreenRenderPass, rtVertShaderModule, rtFragShaderModule,
                     rtLayout, true, false, true, VK10.VK_CULL_MODE_NONE);
         }
+        if (rayTracingSupported && vulkanPathTracing != null) {
+            vulkanPathTracing.createOffscreenDisplayPipeline(offscreenRenderPass);
+        }
     }
 
     private void destroyOffscreenPipelines() {
@@ -2865,6 +2946,9 @@ public class RendererVulkan implements IRenderer {
         rtOffscreenTileNoWrite = VK10.VK_NULL_HANDLE;
         destroyPipeline(rtOffscreenSpriteBlend);
         rtOffscreenSpriteBlend = VK10.VK_NULL_HANDLE;
+        if (vulkanPathTracing != null) {
+            vulkanPathTracing.destroyOffscreenDisplayPipeline();
+        }
         if (device != null && offscreenRenderPass != VK10.VK_NULL_HANDLE) {
             VK10.vkDestroyRenderPass(device, offscreenRenderPass, null);
             offscreenRenderPass = VK10.VK_NULL_HANDLE;

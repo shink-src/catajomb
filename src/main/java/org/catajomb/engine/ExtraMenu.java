@@ -33,6 +33,8 @@ public class ExtraMenu implements IMenu {
     private static final int SELECT_RT_REFLECTIONS_ID = 18;
     private static final int SELECT_SURFACE_RELIEF_ID = 19;
     private static final int SELECT_VOLUMETRIC_FOG_ID = 20;
+    private static final int SELECT_PATH_TRACING_ID = 21;
+    private static final int SELECT_RT_DENOISING_ID = 22;
 
     private boolean menuActive = false;
     private final ConfigurationSettings configurationSettings;
@@ -159,6 +161,11 @@ public class ExtraMenu implements IMenu {
                 132, buttonWidth, buttonHeight, renderableText);
         rayTracingSel.setId(SELECT_RAY_TRACING_ID);
         listVideo.addChild(rayTracingSel);
+        GuiElementBoolSelection pathTracingSel = new GuiElementBoolSelection(playerInput,
+                configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_PATH_TRACING),
+                132, buttonWidth, buttonHeight, renderableText);
+        pathTracingSel.setId(SELECT_PATH_TRACING_ID);
+        listVideo.addChild(pathTracingSel);
         GuiElementBoolSelection rtReflectionsSel = new GuiElementBoolSelection(playerInput,
                 configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_RT_REFLECTIONS),
                 132, buttonWidth, buttonHeight, renderableText);
@@ -174,6 +181,11 @@ public class ExtraMenu implements IMenu {
                 132, buttonWidth, buttonHeight, renderableText);
         volumetricFogSel.setId(SELECT_VOLUMETRIC_FOG_ID);
         listVideo.addChild(volumetricFogSel);
+        GuiElementEnumSelection rtDenoisingSel = new GuiElementEnumSelection(playerInput,
+                configurationSettings.getCVarEnum(ConfigurationSettings.CVAR_ID_RT_DENOISING),
+                132, buttonWidth, buttonHeight, renderableText);
+        rtDenoisingSel.setId(SELECT_RT_DENOISING_ID);
+        listVideo.addChild(rtDenoisingSel);
         listVideo.addChild(new GuiElementEnumSelection(playerInput,
                 configurationSettings.getCVarEnum(ConfigurationSettings.CVAR_ID_WALL_HEIGHT),
                 132, buttonWidth, buttonHeight, renderableText));
@@ -446,9 +458,11 @@ public class ExtraMenu implements IMenu {
         guiMenu.setEnabled(renderer.isOriginalScreenResolutionSupported(), SELECT_SCREEN_RESOLUTION_ID);
         boolean rtSupported = renderer.isRayTracingSupported();
         guiMenu.setEnabled(rtSupported, SELECT_RAY_TRACING_ID);
+        guiMenu.setEnabled(rtSupported, SELECT_PATH_TRACING_ID);
         guiMenu.setEnabled(rtSupported, SELECT_RT_REFLECTIONS_ID);
         guiMenu.setEnabled(rtSupported, SELECT_SURFACE_RELIEF_ID);
         guiMenu.setEnabled(rtSupported, SELECT_VOLUMETRIC_FOG_ID);
+        guiMenu.setEnabled(rtSupported, SELECT_RT_DENOISING_ID);
 
         renderableText.reset();
         renderableTextDefaultFont.reset();

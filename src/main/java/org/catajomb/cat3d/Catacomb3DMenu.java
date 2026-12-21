@@ -56,6 +56,8 @@ public class Catacomb3DMenu implements IMenu {
     private static final int SELECT_RT_REFLECTIONS_ID = 22;
     private static final int SELECT_SURFACE_RELIEF_ID = 23;
     private static final int SELECT_VOLUMETRIC_FOG_ID = 24;
+    private static final int SELECT_PATH_TRACING_ID = 25;
+    private static final int SELECT_RT_DENOISING_ID = 26;
 
     private static final List<String> ENUM_NAMES_SOUND =
             List.of("NO SOUND EFFECTS", "PC SPEAKER", "ADLIB/SOUNDBLASTER");
@@ -232,6 +234,10 @@ public class Catacomb3DMenu implements IMenu {
                 configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_RAY_TRACING), 104, buttonWidth, buttonHeight, renderableText, renderableTiles, flashSupplier);
         rtSel.setId(SELECT_RAY_TRACING_ID);
         elementListVideo.addChild(rtSel);
+        GuiElementBoolSelectionCat3D ptSel = new GuiElementBoolSelectionCat3D(playerInput,
+                configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_PATH_TRACING), 104, buttonWidth, buttonHeight, renderableText, renderableTiles, flashSupplier);
+        ptSel.setId(SELECT_PATH_TRACING_ID);
+        elementListVideo.addChild(ptSel);
         GuiElementBoolSelectionCat3D rtReflSel = new GuiElementBoolSelectionCat3D(playerInput,
                 configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_RT_REFLECTIONS), 104, buttonWidth, buttonHeight, renderableText, renderableTiles, flashSupplier);
         rtReflSel.setId(SELECT_RT_REFLECTIONS_ID);
@@ -244,6 +250,10 @@ public class Catacomb3DMenu implements IMenu {
                 configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_VOLUMETRIC_FOG), 104, buttonWidth, buttonHeight, renderableText, renderableTiles, flashSupplier);
         fogSel.setId(SELECT_VOLUMETRIC_FOG_ID);
         elementListVideo.addChild(fogSel);
+        GuiElementEnumSelectionCat3D denoiseSel = new GuiElementEnumSelectionCat3D(playerInput,
+                configurationSettings.getCVarEnum(ConfigurationSettings.CVAR_ID_RT_DENOISING), 104, buttonWidth, buttonHeight, renderableText, renderableTiles, flashSupplier);
+        denoiseSel.setId(SELECT_RT_DENOISING_ID);
+        elementListVideo.addChild(denoiseSel);
         elementListVideo.addChild(new GuiElementEnumSelectionCat3D(playerInput,
                 configurationSettings.getCVarEnum(ConfigurationSettings.CVAR_ID_SHOW_FPS_MODE), 104, buttonWidth, buttonHeight, renderableText, renderableTiles, flashSupplier));
         GuiElementBoolSelectionCat3D vSyncSel = new GuiElementBoolSelectionCat3D(playerInput,
@@ -416,9 +426,11 @@ public class Catacomb3DMenu implements IMenu {
             guiMenu.setEnabled(renderer.isOriginalScreenResolutionSupported(), SELECT_SCREEN_RESOLUTION_ID);
             boolean rtSupported = renderer.isRayTracingSupported();
             guiMenu.setEnabled(rtSupported, SELECT_RAY_TRACING_ID);
+            guiMenu.setEnabled(rtSupported, SELECT_PATH_TRACING_ID);
             guiMenu.setEnabled(rtSupported, SELECT_RT_REFLECTIONS_ID);
             guiMenu.setEnabled(rtSupported, SELECT_SURFACE_RELIEF_ID);
             guiMenu.setEnabled(rtSupported, SELECT_VOLUMETRIC_FOG_ID);
+            guiMenu.setEnabled(rtSupported, SELECT_RT_DENOISING_ID);
         }
     }
 

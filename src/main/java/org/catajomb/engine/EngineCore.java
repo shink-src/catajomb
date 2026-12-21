@@ -368,15 +368,22 @@ public class EngineCore {
                         }
                     }
                     renderable3DScene.setFullHeightView(reducedStatusBar);
+                    boolean pathTracing = renderer.isRayTracingSupported()
+                            && configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_PATH_TRACING).isEnabled();
                     boolean rayTracing = renderer.isRayTracingSupported()
                             && configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_RAY_TRACING).isEnabled();
+                    boolean anyRt = pathTracing || rayTracing;
+                    renderable3DScene.setPathTracing(pathTracing);
                     renderable3DScene.setRayTracing(rayTracing);
-                    renderable3DScene.setRtReflections(rayTracing
+                    renderable3DScene.setRtReflections(anyRt
                             && configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_RT_REFLECTIONS).isEnabled());
-                    renderable3DScene.setSurfaceRelief(rayTracing
+                    renderable3DScene.setSurfaceRelief(anyRt
                             && configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_SURFACE_RELIEF).isEnabled());
-                    renderable3DScene.setVolumetricFog(rayTracing
+                    renderable3DScene.setVolumetricFog(anyRt
                             && configurationSettings.getCVarBool(ConfigurationSettings.CVAR_ID_VOLUMETRIC_FOG).isEnabled());
+                    renderable3DScene.setRtDenoising(anyRt
+                            ? configurationSettings.getCVarEnum(ConfigurationSettings.CVAR_ID_RT_DENOISING).getItemIndex()
+                            : ConfigurationSettings.CVAR_ITEM_ID_RT_DENOISING_OFF);
                     renderable3DScene.finalizeFrame();
                     renderer.render3DScene(renderable3DScene);
                 }

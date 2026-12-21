@@ -12,6 +12,14 @@ Initial standalone Java 21 / LWJGL 3 release renamed to **Catajomb** (ported fro
 - Quicksave (`F5`) and Quickload (`F6`) support using a dedicated `quicksave.sav` slot per game.
 - Java 21 + Maven + LWJGL 3 port of CatacombGL supporting *The Catacomb Abyss* (v1.12, v1.13 shareware, v1.24).
 - Vulkan 1.1+ default rendering backend with `--opengl` fallback.
+- Optional hardware-assisted Vulkan **Path Tracing** rendering option (`pathtracing`, multi-pass `VK_KHR_ray_query` pipeline):
+  - Multi-bounce Monte Carlo global illumination (2 SPP × 3 bounces) with soft area-light NEE shadows, sky/lightning ceiling emission, diffuse color bleeding, and GGX glossy reflections on water/stone (matte grass/dirt).
+  - Temporal reprojection with disocclusion checks and 3×3 variance clamping into ping-pong history buffers.
+  - Multi-scale 5×5 À-Trous wavelet spatial denoising, Interleaved Gradient Noise volumetric fog, ACES filmic tone mapping, and exact `gl_FragDepth` output for accurate explosion depth testing.
+- Configurable **RT Denoising** option (`rtdenoising`: `Off` / `Standard` / `High`, reset to `Off` in Classic Mode) shared across both Ray Tracing and Path Tracing:
+  - Golden-ratio temporally jittered hemisphere AO in the new 4-MRT ray-tracing pass (`catacomb_rt_mrt.frag`).
+  - Multi-scale 5×5 À-Trous wavelet filter (`catacomb_pt_atrous.frag`) operating on demodulated lighting so EGA / Scale2x / Scale4x textures remain sharp.
+  - Configurable temporal accumulation length (`12`–`24` frames) and 16-/24-step IGN volumetric fog.
 - Optional hardware-assisted Vulkan Ray Tracing (`VK_KHR_ray_query` + `VK_KHR_acceleration_structure` + Vulkan 1.2 `bufferDeviceAddress`):
   - Ray-traced dynamic light shadows and hemisphere ambient occlusion.
   - Ray-traced water and damp stone floor reflections.
