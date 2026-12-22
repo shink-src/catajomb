@@ -51,6 +51,7 @@ public class Renderable3DScene {
     private boolean volumetricFog = true;
     private int rtDenoising = ConfigurationSettings.CVAR_ITEM_ID_RT_DENOISING_STANDARD;
     private boolean waterLevel = false;
+    private boolean outdoorLevel = false;
     private float timeSeconds = 0.0f;
     private float wallHeight = WALL_HEIGHT_NORMAL;
     private boolean fullHeightView = false;
@@ -280,6 +281,14 @@ public class Renderable3DScene {
 
     public boolean isWaterLevel() {
         return waterLevel;
+    }
+
+    public void setOutdoorLevel(boolean outdoorLevel) {
+        this.outdoorLevel = outdoorLevel;
+    }
+
+    public boolean isOutdoorLevel() {
+        return outdoorLevel;
     }
 
     public void setTimeSeconds(float timeSeconds) {

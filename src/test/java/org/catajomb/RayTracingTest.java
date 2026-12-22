@@ -4,11 +4,14 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
+import org.catajomb.abyss.GameMapsAbyss;
 import org.catajomb.engine.ConfigurationSettings;
 import org.catajomb.engine.ConsoleVariableBool;
 import org.catajomb.engine.DynamicLight;
 import org.catajomb.engine.EgaColor;
+import org.catajomb.engine.Level;
 import org.catajomb.engine.Renderable3DScene;
 import org.catajomb.engine.ViewPorts;
 import org.catajomb.system.vulkan.VulkanRayTracing;
@@ -136,10 +139,10 @@ class RayTracingTest {
         assertTrue(ubo.getFloat(56) > 0.5f);
         assertEquals(0.0f, ubo.getFloat(60), 1e-5f);
 
-        // fogParams at offset 64
+        // fogParams at offset 64 (indoor water level by default)
         assertEquals(1.0f, ubo.getFloat(64), 1e-5f);
-        assertEquals(0.085f, ubo.getFloat(68), 1e-5f);
-        assertEquals(1.0f, ubo.getFloat(72), 1e-5f);
+        assertEquals(VulkanRayTracing.FOG_DENSITY_INDOOR_WATER, ubo.getFloat(68), 1e-5f);
+        assertEquals(VulkanRayTracing.FOG_SCATTER_INDOOR_WATER, ubo.getFloat(72), 1e-5f);
         assertEquals((float) VulkanRayTracing.FLOOR_MATERIAL_WATER, ubo.getFloat(76), 1e-5f);
 
         // lights[0] at offset 80
@@ -199,5 +202,46 @@ class RayTracingTest {
                 VulkanRayTracing.classifyFloorMaterial(EgaColor.EGA_BROWN, false));
         assertEquals(VulkanRayTracing.FLOOR_MATERIAL_STONE,
                 VulkanRayTracing.classifyFloorMaterial(EgaColor.EGA_DARK_GRAY, false));
+    }
+
+    @Test
+    void volumetricFogParametersAreSubtleIndoorsAndStrongerOutdoors() {
+        float[] indoor = VulkanRayTracing.computeFogParameters(false, false);
+        assertEquals(VulkanRayTracing.FOG_DENSITY_INDOOR, indoor[0], 1e-6f);
+        assertEquals(VulkanRayTracing.FOG_SCATTER_INDOOR, indoor[1], 1e-6f);
+
+        float[] indoorWater = VulkanRayTracing.computeFogParameters(false, true);
+        assertEquals(VulkanRayTracing.FOG_DENSITY_INDOOR_WATER, indoorWater[0], 1e-6f);
+        assertEquals(VulkanRayTracing.FOG_SCATTER_INDOOR_WATER, indoorWater[1], 1e-6f);
+
+        float[] outdoor = VulkanRayTracing.computeFogParameters(true, false);
+        assertEquals(VulkanRayTracing.FOG_DENSITY_OUTDOOR, outdoor[0], 1e-6f);
+        assertEquals(VulkanRayTracing.FOG_SCATTER_OUTDOOR, outdoor[1], 1e-6f);
+
+        assertTrue(indoor[0] > 0.0f && indoor[0] < indoorWater[0] && indoorWater[0] < outdoor[0]);
+        assertTrue(indoor[1] > 0.0f && indoor[1] <= indoorWater[1] && indoorWater[1] < outdoor[1]);
+
+        Renderable3DScene scene = new Renderable3DScene(new ViewPorts.ViewPortRect3D(0, 120, 320, 120));
+        scene.prepareFrame(4.0f / 3.0f, 2.5f, 2.5f, 0.0f, true, 25, false, false, true);
+        scene.setVolumetricFog(true);
+        scene.setOutdoorLevel(true);
+        ByteBuffer ubo = ByteBuffer.allocate(VulkanRayTracing.RT_UBO_BYTES).order(ByteOrder.nativeOrder());
+        VulkanRayTracing.packSceneUniformData(scene, ubo);
+        assertEquals(VulkanRayTracing.FOG_DENSITY_OUTDOOR, ubo.getFloat(68), 1e-6f);
+        assertEquals(VulkanRayTracing.FOG_SCATTER_OUTDOOR, ubo.getFloat(72), 1e-6f);
+
+        // Verify Abyss outdoor vs indoor level classification
+        int[] emptyPlane = new int[16];
+        List<Level.WallInfo> walls = List.of(new Level.WallInfo(List.of(0), List.of(0), Level.WallType.WT_OPEN));
+        Level cemetery = new Level(0, 4, 4, emptyPlane, emptyPlane,
+                GameMapsAbyss.GAME_MAPS_INFO_ABYSS.get(0), walls); // The Towne Cemetery
+        Level aqueduct = new Level(8, 4, 4, emptyPlane, emptyPlane,
+                GameMapsAbyss.GAME_MAPS_INFO_ABYSS.get(8), walls); // The Ancient Aqueduct (water)
+        Level orcMines = new Level(9, 4, 4, emptyPlane, emptyPlane,
+                GameMapsAbyss.GAME_MAPS_INFO_ABYSS.get(9), walls); // The Orc Mines
+        assertTrue(cemetery.isOutdoorLevel());
+        assertFalse(aqueduct.isOutdoorLevel());
+        assertTrue(aqueduct.isWaterLevel());
+        assertFalse(orcMines.isOutdoorLevel());
     }
 }

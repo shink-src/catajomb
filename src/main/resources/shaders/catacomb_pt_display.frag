@@ -92,20 +92,20 @@ vec3 computeVolumetricFog(
     vec3 lanternColor;
     float lightScale;
     if (isLinearHdr) {
-        ambientMistColor = isWater ? vec3(0.012, 0.024, 0.042) : vec3(0.018, 0.013, 0.010);
-        lanternColor = vec3(0.08, 0.055, 0.03);
-        lightScale = 1.65;
+        ambientMistColor = isWater ? vec3(0.005, 0.010, 0.018) : vec3(0.007, 0.0055, 0.0045);
+        lanternColor = vec3(0.018, 0.012, 0.007);
+        lightScale = 0.90;
     } else {
-        ambientMistColor = isWater ? vec3(0.08, 0.13, 0.18) : vec3(0.11, 0.09, 0.075);
-        lanternColor = vec3(0.18, 0.14, 0.09);
-        lightScale = 2.15;
+        ambientMistColor = isWater ? vec3(0.04, 0.065, 0.09) : vec3(0.05, 0.042, 0.036);
+        lanternColor = vec3(0.045, 0.036, 0.024);
+        lightScale = 1.15;
     }
 
     float opticalDepth = 0.0;
     vec3 inScatter = vec3(0.0);
     int count = dynamicLighting ? min(lightCount, 64) : 0;
     float heightSpan = max(0.5, 2.0 - ceilingZ);
-    const float g = 0.55;
+    const float g = 0.48;
     const float g2 = g * g;
 
     for (int s = 0; s < steps; s++) {
@@ -113,8 +113,9 @@ vec3 computeVolumetricFog(
         vec3 samplePos = camPos + viewDir * tSample;
 
         float heightFrac = clamp((samplePos.z - ceilingZ) / heightSpan, 0.0, 1.0);
+        float nearFade = smoothstep(0.6, 2.8, tSample);
         float swirl = 0.80 + 0.20 * sin(samplePos.x * 1.4 + timeSec * 0.45) * cos(samplePos.y * 1.3 - timeSec * 0.35);
-        float localDensity = baseFogDensity * mix(0.55, 1.45, heightFrac) * swirl;
+        float localDensity = baseFogDensity * nearFade * mix(0.70, 1.25, heightFrac) * swirl;
 
         float prevTransmittance = exp(-opticalDepth);
         opticalDepth += localDensity * dt;
@@ -142,7 +143,7 @@ vec3 computeVolumetricFog(
             float cosTheta = dot(viewDir, L);
             float denom = max(0.05, 1.0 + g2 - 2.0 * g * cosTheta);
             float phase = (1.0 - g2) / (4.0 * 3.14159265 * pow(denom, 1.5));
-            float phaseBoost = clamp(0.45 + phase * 1.35, 0.45, 2.6);
+            float phaseBoost = clamp(0.35 + phase * 0.90, 0.35, 1.65);
 
             float attenT = clamp(1.0 - (d / maxR), 0.0, 1.0);
             float atten = attenT * attenT * scene.lights[i].colorIntensity.w * lightScale * scatterStrength;
@@ -156,6 +157,7 @@ vec3 computeVolumetricFog(
         inScatter += sampleLight * stepScatter;
     }
 
+    inScatter = inScatter / (1.0 + inScatter * (isLinearHdr ? 0.65 : 1.1));
     outTransmittance = exp(-opticalDepth);
     return inScatter;
 }

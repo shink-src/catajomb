@@ -1081,6 +1081,22 @@ public class Level {
         return getGroundColor() == EgaColor.EGA_BLUE;
     }
 
+    public boolean isOutdoorLevel() {
+        if (levelInfo == null) {
+            return false;
+        }
+        if (levelInfo.showLightning() || levelInfo.showDusk()) {
+            return true;
+        }
+        int ceil = levelInfo.ceilingColor();
+        int floor = levelInfo.floorColor();
+        return ceil == EgaColor.EGA_BLUE
+                || ceil == EgaColor.EGA_BRIGHT_BLUE
+                || ceil == EgaColor.EGA_BRIGHT_CYAN
+                || floor == EgaColor.EGA_GREEN
+                || floor == EgaColor.EGA_BRIGHT_GREEN;
+    }
+
     private RenderableSprites.SpriteOrientation resolveArchOrientation(Actor actor, int x, int y) {
         int storedOrientation = actor.getTemp1();
         if (storedOrientation == 0) {
@@ -1116,6 +1132,7 @@ public class Level {
         renderable3DTiles.setFloorColor(getGroundColor());
         renderable3DTiles.setCeilingColor(getSkyColor(timeStamp));
         renderable3DScene.setWaterLevel(isWaterLevel());
+        renderable3DScene.setOutdoorLevel(isOutdoorLevel());
         renderable3DScene.setTimeSeconds((timeStamp % 3_600_000L) * 0.001f);
 
         float x1 = renderable3DScene.getCameraX();

@@ -58,6 +58,22 @@ public final class VulkanRayTracing {
     public static final int FLOOR_MATERIAL_WATER = 1;
     public static final int FLOOR_MATERIAL_GRASS = 2;
     public static final int FLOOR_MATERIAL_DIRT = 3;
+    public static final float FOG_DENSITY_OUTDOOR = 0.026f;
+    public static final float FOG_DENSITY_INDOOR_WATER = 0.014f;
+    public static final float FOG_DENSITY_INDOOR = 0.011f;
+    public static final float FOG_SCATTER_OUTDOOR = 0.45f;
+    public static final float FOG_SCATTER_INDOOR_WATER = 0.30f;
+    public static final float FOG_SCATTER_INDOOR = 0.28f;
+
+    public static float[] computeFogParameters(boolean outdoor, boolean waterLevel) {
+        if (outdoor) {
+            return new float[] { FOG_DENSITY_OUTDOOR, FOG_SCATTER_OUTDOOR };
+        }
+        if (waterLevel) {
+            return new float[] { FOG_DENSITY_INDOOR_WATER, FOG_SCATTER_INDOOR_WATER };
+        }
+        return new float[] { FOG_DENSITY_INDOOR, FOG_SCATTER_INDOOR };
+    }
     private static final long RT_WALL_META_BUFFER_BYTES = (long) MAX_RT_TRIANGLES * RT_WALL_META_STRIDE;
     private static final int RT_VERTEX_FLOATS = 3;
     private static final int RT_VERTEX_STRIDE = RT_VERTEX_FLOATS * Float.BYTES;
@@ -263,9 +279,10 @@ public final class VulkanRayTracing {
 
         // fogParams (offset 64, 16 bytes)
         int floorMaterial = classifyFloorMaterial(scene.get3DTiles().getFloorColor(), scene.isWaterLevel());
+        float[] fog = computeFogParameters(scene.isOutdoorLevel(), scene.isWaterLevel());
         dst.putFloat(64, scene.getVolumetricFog() ? 1.0f : 0.0f);
-        dst.putFloat(68, scene.isWaterLevel() ? 0.085f : 0.062f);
-        dst.putFloat(72, 1.0f);
+        dst.putFloat(68, fog[0]);
+        dst.putFloat(72, fog[1]);
         dst.putFloat(76, (float) floorMaterial);
 
         // lights[i] (offset 80 + i * 32)
